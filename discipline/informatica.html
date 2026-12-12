@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Informatică · EduQuest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/eduquest.css">
+</head>
+<body>
+<div id="app"></div>
+
+<!-- Motorul jocului: nu îl modifica. -->
+<script src="../js/motor.js"></script>
+<!-- Tipurile noi de exerciții se încarcă aici, după motor. -->
+<!-- de exemplu: <script src="../js/tipuri/numele-tipului.js"></script> -->
+<script>
+/* =====================================================================
+   LUMEA: INFORMATICĂ
+   Lucrează aici: Elevul 5. Fișa ta de lucru: fise/fisa-informatica.html
+
+   În acest fișier scrii doar DATE: misiuni și provocări.
+   Motorul (js/motor.js) le transformă în pagini de joc.
+
+   Tipuri de provocări gata făcute:
+     grila      alege un răspuns din mai multe variante
+     af         adevărat sau fals
+     scurt      copilul scrie răspunsul
+     ordine     copilul pune cartonașele în ordine
+     perechi    copilul potrivește perechile
+     robot      copilul programează robotul Bip pe o hartă
+   Plus tipurile încărcate mai sus, din js/tipuri/.
+
+   O misiune marcată deConstruit: true apare pe hartă ca „În curând”.
+   Când o scrii, șterge deConstruit și adaugă explicatie, exemplu și provocari.
+   Dacă greșești ceva, pagina îți arată sus un panou roșu cu problema.
+   ===================================================================== */
+EduQuest.lume({
+  id: 'informatica',
+  nume: 'Informatică',
+  descriere: 'Algoritmi, programe și robotul Bip, care face exact ce îi spui.',
+  autor: 'Elevul 5 (scrie aici numele tău)',
+  misiuni: [
+    { clasa: 'CP', titlu: 'Sus, jos, stânga, dreapta', deConstruit: true, idee: 'orientare pe o grilă' },
+    { clasa: 'I', titlu: 'Algoritmi de zi cu zi', deConstruit: true, idee: 'pașii unei activități, în ordine' },
+
+    /* ---------- MISIUNEA DEMO ---------- */
+    {
+      id: 'informatica-bip-porneste',
+      clasa: 'II',
+      titlu: 'Bip pornește la drum',
+      poveste: 'Bip este un robot mic care face exact ce îi spui, pas cu pas. Ajută-l să ajungă la stea!',
+      explicatie: 'Un algoritm este o listă de pași, scriși în ordine, care rezolvă o problemă. Robotul Bip înțelege patru comenzi: sus, jos, stânga și dreapta. Le face pe rând, exact cum le-ai scris. Lista de comenzi se numește program.',
+      exemplu: 'Dacă steaua este cu 2 pătrățele mai la dreapta, programul lui Bip este: → →',
+      provocari: [
+        { tip: 'robot', intrebare: 'Scrie programul care îl duce pe Bip la stea.',
+          harta: ['S..G'],
+          indiciu: 'Steaua este pe același rând. Numără pătrățelele până la ea.',
+          deCe: 'Bip are nevoie de trei pași la dreapta: → → →.' },
+        { tip: 'grila', intrebare: 'Ce este un algoritm?',
+          variante: ['o listă de pași, în ordine, care rezolvă o problemă', 'un fel de calculator', 'un joc video', 'un desen făcut pe calculator'], corect: 0,
+          indiciu: 'Gândește-te la ce i-ai dat lui Bip.',
+          deCe: 'Un algoritm este o listă de pași, în ordine, care rezolvă o problemă.' },
+        { tip: 'robot', intrebare: 'Ocolește copacii și du-l pe Bip la stea.',
+          harta: ['S..',
+                  '#.#',
+                  '..G'],
+          indiciu: 'Mergi întâi un pas la dreapta, apoi coboară.',
+          deCe: 'Un program bun este: → ↓ ↓ →.' },
+        { tip: 'ordine', intrebare: 'Pune în ordine pașii algoritmului „Mă spăl pe dinți”.',
+          elemente: ['iau periuța', 'pun pastă pe periuță', 'mă spăl pe dinți', 'clătesc periuța'],
+          indiciu: 'Nu poți pune pastă înainte să iei periuța.',
+          deCe: 'Pașii unui algoritm se fac într-o ordine anume.' },
+        { tip: 'af', intrebare: 'Calculatorul face exact ce îi spunem, chiar și atunci când greșim comanda.', corect: true,
+          indiciu: 'Ce a făcut Bip când ai ales o săgeată greșită?',
+          deCe: 'Calculatorul nu ghicește ce am vrut: urmează exact comenzile primite.' },
+        { tip: 'robot', intrebare: 'Provocare grea: drumul este lung. Du-l pe Bip la stea.',
+          harta: ['..#G',
+                  'S.#.',
+                  '....'],
+          maxPasi: 10,
+          indiciu: 'Coboară pe ultimul rând, mergi până la capăt, apoi urcă.',
+          deCe: 'Un program bun este: ↓ → → → ↑ ↑.' }
+      ]
+    },
+    /* ---------- sfârșitul misiunii demo ---------- */
+
+    { clasa: 'II', titlu: 'Labirintul lui Bip', deConstruit: true, idee: 'hărți tot mai grele' },
+    { clasa: 'III', titlu: 'Repetă! Bucle simple', deConstruit: true, idee: 'aceeași comandă de mai multe ori' },
+    { clasa: 'III', titlu: 'Părțile calculatorului', deConstruit: true, idee: 'tastatură, mouse, ecran, unitate centrală' },
+    { clasa: 'IV', titlu: 'Siguranța pe internet', deConstruit: true, idee: 'parole, date personale, mesaje de la necunoscuți' }
+  ]
+});
+</script>
+</body>
+</html>

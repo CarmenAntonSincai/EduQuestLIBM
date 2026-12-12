@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fișa de lucru · Științele naturii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Lexend:wght@400;500;600&display=swap">
+<style>
+:root{--c:#2A8536;--ink:#18213F;--muted:#55617F;--line:#C9D1E3;--soft:#F1F4FA;--paper:#FFFFFF;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#E9EDF5;color:var(--ink);font:16px/1.55 'Lexend',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip;
+ padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.page{max-width:860px;margin:0 auto;background:var(--paper);border-radius:14px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+header{background:var(--c);color:#fff;padding:22px 28px 20px;display:grid;gap:6px}
+header .k{font-size:14px;font-weight:600;opacity:.9}
+h1{font-family:'Baloo 2','Trebuchet MS',sans-serif;font-size:44px;line-height:1.05;margin:0;font-weight:800}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border-bottom:2px solid var(--line)}
+.meta div{padding:12px 28px;border-right:1px solid var(--line);border-top:1px solid var(--line)}
+.meta b{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.meta span{font-size:16px;font-weight:600}
+.line{display:inline-block;min-width:160px;border-bottom:1.5px solid var(--ink);height:1.2em}
+main{padding:8px 28px 28px}
+section{padding-top:20px}
+h2{font-family:'Baloo 2','Trebuchet MS',sans-serif;font-size:25px;line-height:1.15;margin:0 0 8px;display:flex;gap:10px;align-items:baseline}
+h2 .n{color:var(--c)}
+p{margin:0 0 10px;max-width:72ch}
+.nota{border:2px solid var(--c);border-radius:12px;padding:10px 14px;background:var(--soft);font-weight:500}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:13.5px}
+td.c{width:44px;text-align:center}
+.box{display:inline-block;width:18px;height:18px;border:2px solid var(--ink);border-radius:4px;vertical-align:middle}
+ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}
+code{font-family:ui-monospace,'Cascadia Code',Consolas,monospace;font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{font-family:ui-monospace,'Cascadia Code',Consolas,monospace;font-size:13px;line-height:1.5;background:#14192B;color:#E6EAF5;padding:14px 16px;border-radius:12px;overflow-x:auto;margin:6px 0 0;white-space:pre}
+.prompt{border:2px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:var(--soft)}
+.prompt .h{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.prompt b{font-size:15px}
+.prompt p{white-space:pre-wrap;font-size:14.5px;margin:0;max-width:none}
+button.copy{font:600 14px 'Lexend',sans-serif;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer;min-height:40px}
+button.copy:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+ul.rules{margin:0;padding-left:20px;display:grid;gap:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.scroll{overflow-x:auto}
+.journal td{height:64px}
+footer{padding:14px 28px;border-top:2px solid var(--line);font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:600px){h1{font-size:34px}main,header,footer{padding-left:18px;padding-right:18px}.meta div{padding:10px 18px}}
+@media print{body{background:#fff;padding:0;font-size:13px}.page{box-shadow:none;border-radius:0;max-width:none}button.copy,.noprint{display:none}
+ header{-webkit-print-color-adjust:exact;print-color-adjust:exact}section{break-inside:avoid-page}pre{white-space:pre-wrap;font-size:11px}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<article class="page">
+<header>
+  <span class="k">Fișă de lucru · Proiectul EduQuest Primar · Informatică, clasa a X-a</span>
+  <h1>Științele naturii</h1>
+</header>
+<div class="meta">
+  <div><b>Elev</b><span>Elevul 3: <span class="line"></span></span></div>
+  <div><b>Fișierul tău</b><span><code>discipline/stiinte.html</code></span></div>
+  <div><b>Clase și vârste</b><span>clasa pregătitoare – clasa a IV-a, 6–10 ani</span></div>
+  <div><b>De realizat</b><span>6 misiuni + 1 tip nou de exercițiu</span></div>
+</div>
+<main>
+<section>
+  <h2><span class="n">1</span>Misiunea ta</h2>
+  <p>Construiești lumea Științelor naturii: misiuni despre anotimpuri, animale, plante, corpul omenesc, Sistemul solar și circuitul apei. Pentru clasele CP–II folosește temele de la Matematică și explorarea mediului.</p>
+  
+</section>
+
+<section>
+  <h2><span class="n">2</span>Ce găsești deja în schiță</h2>
+  <p>Fișierul <code>discipline/stiinte.html</code> conține o misiune demo completă, „Stările apei (clasa a III-a)”, pe care o poți juca. Este modelul după care le scrii pe celelalte. Misiunile din tabelul de mai jos apar deja pe hartă cu eticheta „În curând”.</p>
+  <p>Motorul jocului (<code>js/motor.js</code>) se ocupă de XP, stele, indicii, citirea cu voce tare și salvarea progresului. Tu scrii doar date și tipul tău nou. Nu modifica <code>motor.js</code> fără acordul profesorului: toate lumile depind de el.</p>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Pașii tăi, săptămână cu săptămână</h2>
+  <div class="scroll"><table><thead><tr><th style="width:90px">Când</th><th>Ce faci</th><th>Gata</th></tr></thead><tbody><tr><td>Săpt. 1</td><td><b>Documentare</b><br>Citește programa școlară pentru disciplina ta (programe.ise.ro) și manualele pentru clasele din fișă. Discută lista misiunilor cu profesorul sau cu învățătoarea care predă disciplina. Creează-ți ramura pe GitHub.</td><td class="c"><span class="box"></span></td></tr><tr><td>Săpt. 2</td><td><b>Primele misiuni</b><br>Scrie primele 2 misiuni cu ajutorul AI (promptul 1), verifică-le (promptul 2 și manualul), apoi introdu-le în fișierul tău. Deschide pagina în browser și repară erorile din panoul roșu.</td><td class="c"><span class="box"></span></td></tr><tr><td>Săpt. 3</td><td><b>Restul misiunilor</b><br>Termină misiunile din tabel. Fiecare misiune are 5 provocări și cel puțin 3 tipuri diferite de exerciții.</td><td class="c"><span class="box"></span></td></tr><tr><td>Săpt. 4</td><td><b>Elementul special</b><br>Programează tipul tău nou de exercițiu (secțiunea 5), cu ajutorul AI (promptul 3). Trebuie să-l poți explica linie cu linie.</td><td class="c"><span class="box"></span></td></tr><tr><td>Săpt. 5</td><td><b>Testare</b><br>Completează lista de verificare (secțiunea 8). Cu acordul profesorului, roagă un copil din ciclul primar să joace o misiune și notează ce i-a fost greu.</td><td class="c"><span class="box"></span></td></tr><tr><td>Săpt. 6</td><td><b>Predare și prezentare</b><br>Fă pull request pe GitHub, completează jurnalul și pregătește o demonstrație de 3 minute.</td><td class="c"><span class="box"></span></td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Misiunile tale</h2>
+  <p>Ordinea și titlurile se pot schimba după discuția cu profesorul disciplinei. Când scrii o misiune, șterge <code>deConstruit: true</code> și completează restul câmpurilor.</p>
+  <div class="scroll"><table><thead><tr><th>Clasa</th><th>Misiunea</th><th>Idei de exerciții</th><th>Gata</th></tr></thead><tbody><tr><td>clasa pregătitoare</td><td><b>Anotimpurile</b></td><td>ce se schimbă în natură, ordinea anotimpurilor</td><td class="c"><span class="box"></span></td></tr><tr><td>clasa a II-a</td><td><b>Animale domestice și sălbatice</b></td><td>unde trăiesc, ce mănâncă</td><td class="c"><span class="box"></span></td></tr><tr><td>clasa a III-a</td><td><b>Părțile plantei</b></td><td>rădăcină, tulpină, frunză, floare, fruct, sămânță</td><td class="c"><span class="box"></span></td></tr><tr><td>clasa a III-a</td><td><b>Cele cinci simțuri</b></td><td>organul ↔ simțul: ochi–văz, ureche–auz</td><td class="c"><span class="box"></span></td></tr><tr><td>clasa a IV-a</td><td><b>Sistemul solar</b></td><td>Soarele, cele 8 planete, ordinea lor</td><td class="c"><span class="box"></span></td></tr><tr><td>clasa a IV-a</td><td><b>Circuitul apei în natură</b></td><td>evaporare, nori, precipitații, ordinea pașilor</td><td class="c"><span class="box"></span></td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Elementul special: tipul „sortare”</h2>
+  <p><b>Sortare în grupe.</b> Copilul primește pe rând câte un cartonaș și îl pune în grupa potrivită (de exemplu: vietuitoare și nevietuitoare).</p>
+  <p>Așa vor arăta datele unei provocări de acest tip:</p>
+  <pre>{ tip: &#x27;sortare&#x27;, intrebare: &#x27;Pune fiecare animal în grupa lui.&#x27;,
+  grupe: [&#x27;domestice&#x27;, &#x27;sălbatice&#x27;],
+  elemente: [[&#x27;vaca&#x27;, &#x27;domestice&#x27;], [&#x27;lupul&#x27;, &#x27;sălbatice&#x27;],
+             [&#x27;câinele&#x27;, &#x27;domestice&#x27;], [&#x27;ursul&#x27;, &#x27;sălbatice&#x27;]] }</pre>
+  <p style="margin-top:12px">Cum îl construiești:</p>
+  <ol class="steps"><li>Copiază <code>js/tipuri/litera-lipsa.js</code> în <code>js/tipuri/sortare.js</code> și schimbă numele tipului în <code>'sortare'</code>.</li><li>În <code>valideaza</code>, verifică faptul că fiecare element are o grupă care există în lista <code>grupe</code>.</li><li>În <code>start</code>, amestecă elementele cu <code>EduQuest.util.amesteca</code> și ține minte la care element ai ajuns.</li><li>În <code>deseneaza</code>, arată elementul curent mare, iar dedesubt câte un buton pentru fiecare grupă (<code>data-t="grupa"</code>). Arată și ce ai sortat deja.</li><li>În <code>actiune</code>, numără greșelile. La final, apelează <code>api.raspunde(true)</code> sau, dacă au fost multe greșeli, <code>api.raspunde(false)</code>.</li></ol>
+  <p style="margin-top:10px">Fișierul tipului se încarcă în pagina ta, după motor: <code>&lt;script src="../js/tipuri/sortare.js"&gt;&lt;/script&gt;</code></p>
+</section>
+
+<section>
+  <h2><span class="n">6</span>Cum lucrezi cu AI</h2>
+  <div class="two">
+    <div><p><b>Folosește AI pentru:</b></p><ul class="rules">
+      <li>idei de exerciții și primele variante de text;</li>
+      <li>transformarea textului în formatul misiunii;</li>
+      <li>explicarea unei erori din consolă;</li>
+      <li>scrierea tipului nou, pas cu pas.</li></ul></div>
+    <div><p><b>Reguli:</b></p><ul class="rules">
+      <li>Verifici fiecare informație în manual. AI-ul poate greși.</li>
+      <li>Nu scrii în prompt date personale: nume, fotografii, adrese.</li>
+      <li>Notezi în jurnal ce ai cerut, ce ai păstrat și ce ai corectat.</li>
+      <li>Codul generat trebuie să-l poți explica linie cu linie.</li></ul></div>
+  </div>
+  <p class="nota" style="margin-top:12px">Atenție la Științele naturii: Verifică informațiile în manualul de Științe. AI-ul poate amesteca noțiuni de gimnaziu, prea grele pentru copiii din ciclul primar.</p>
+  <div class="prompt"><div class="h"><b>Promptul 1: scrie o misiune</b><button class="copy" data-copy="p1">Copiază promptul</button></div><p id="p1">Ești profesor de Științele naturii pentru [CLASA] (copii de [VÂRSTA] ani), în România.
+Scrie o misiune pentru o aplicație educațională, despre tema „[TITLUL MISIUNII]”, conform programei școlare.
+Vreau:
+- o poveste de 2 propoziții cu bufnița Ofi;
+- o explicație de cel mult 4 propoziții simple;
+- un exemplu;
+- 5 exerciții: 2 de tip „grila” (3–4 variante), 1 „af” (adevărat/fals), 1 „ordine” și 1 „perechi”.
+Pentru fiecare exercițiu scrie un indiciu care ajută fără să dea răspunsul și o explicație scurtă (deCe).
+Folosește cuvinte simple și diacritice corecte.
+Răspunde doar cu un obiect JavaScript, exact în formatul misiunii de mai jos:
+[LIPEȘTE AICI MISIUNEA DEMO DIN FIȘIERUL TĂU]</p></div>
+  <div class="prompt"><div class="h"><b>Promptul 2: verifică o misiune</b><button class="copy" data-copy="p2">Copiază promptul</button></div><p id="p2">Verifică misiunea de mai jos, scrisă pentru copii de [VÂRSTA] ani, la Științele naturii.
+1. Sunt toate răspunsurile marcate ca fiind corecte chiar corecte?
+2. Există greșeli de ortografie sau lipsesc diacritice?
+3. Este limbajul potrivit vârstei?
+4. Dau indiciile răspunsul pe față?
+Nu rescrie misiunea. Fă doar o listă cu problemele găsite.
+[LIPEȘTE AICI MISIUNEA]</p></div>
+  <div class="prompt"><div class="h"><b>Promptul 3: programează tipul nou</b><button class="copy" data-copy="p3">Copiază promptul</button></div><p id="p3">Construiesc un joc educațional în JavaScript, fără biblioteci. Tipurile de exerciții se definesc cu
+EduQuest.tip(nume, { eticheta, incercari, valideaza, start, deseneaza, actiune, raspuns }).
+Mai jos este un exemplu complet de tip:
+[LIPEȘTE AICI CONȚINUTUL FIȘIERULUI js/tipuri/litera-lipsa.js]
+
+Ajută-mă să scriu tipul „sortare”: Copilul primește pe rând câte un cartonaș și îl pune în grupa potrivită (de exemplu: vietuitoare și nevietuitoare).
+Datele unei provocări arată așa:
+{ tip: &#x27;sortare&#x27;, intrebare: &#x27;Pune fiecare animal în grupa lui.&#x27;,
+  grupe: [&#x27;domestice&#x27;, &#x27;sălbatice&#x27;],
+  elemente: [[&#x27;vaca&#x27;, &#x27;domestice&#x27;], [&#x27;lupul&#x27;, &#x27;sălbatice&#x27;],
+             [&#x27;câinele&#x27;, &#x27;domestice&#x27;], [&#x27;ursul&#x27;, &#x27;sălbatice&#x27;]] }
+Scrie codul pas cu pas și explică-mi fiecare funcție, ca să o pot prezenta la clasă.</p></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span>Șablonul unei misiuni</h2>
+  <p>Toate tipurile de provocări gata făcute, într-un singur exemplu. Copiază doar ce îți trebuie.</p>
+  <pre>{
+  id: &#x27;stiinte-numele-misiunii&#x27;,   // unic: începe cu numele lumii
+  clasa: &#x27;II&#x27;,                   // CP, I, II, III sau IV
+  titlu: &#x27;Titlul misiunii&#x27;,
+  poveste: &#x27;Două propoziții cu bufnița Ofi, care fac copilul curios.&#x27;,
+  explicatie: &#x27;Noțiunea în cel mult 4 propoziții simple.&#x27;,
+  exemplu: &#x27;Un exemplu rezolvat.&#x27;,
+  provocari: [
+    { tip: &#x27;grila&#x27;, intrebare: &#x27;Întrebarea?&#x27;, imagine: &#x27;🍎🍎&#x27;,   // imagine: opțional, emoji
+      variante: [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;], corect: 0,                    // corect = poziția, de la 0
+      indiciu: &#x27;Ajută fără să spună răspunsul.&#x27;, deCe: &#x27;De ce e corect.&#x27; },
+    { tip: &#x27;af&#x27;, intrebare: &#x27;O afirmație.&#x27;, corect: true,       // true sau false
+      indiciu: &#x27;...&#x27;, deCe: &#x27;...&#x27; },
+    { tip: &#x27;scurt&#x27;, intrebare: &#x27;Scrie răspunsul.&#x27;, raspunsuri: [&#x27;14&#x27;, &#x27;paisprezece&#x27;],
+      sugestie: &#x27;un număr&#x27;, indiciu: &#x27;...&#x27;, deCe: &#x27;...&#x27; },
+    { tip: &#x27;ordine&#x27;, intrebare: &#x27;Pune în ordine.&#x27;, elemente: [&#x27;primul&#x27;, &#x27;al doilea&#x27;, &#x27;al treilea&#x27;],
+      indiciu: &#x27;...&#x27;, deCe: &#x27;...&#x27; },                           // scrii elementele în ordinea CORECTĂ
+    { tip: &#x27;perechi&#x27;, intrebare: &#x27;Potrivește.&#x27;, perechi: [[&#x27;cat&#x27;, &#x27;🐱&#x27;], [&#x27;dog&#x27;, &#x27;🐶&#x27;]],
+      indiciu: &#x27;...&#x27;, deCe: &#x27;...&#x27; },
+    { tip: &#x27;robot&#x27;, intrebare: &#x27;Du-l pe Bip la stea.&#x27;, harta: [&#x27;S.#&#x27;, &#x27;..G&#x27;],
+      indiciu: &#x27;...&#x27;, deCe: &#x27;...&#x27; }                            // S start, G stea, # copac
+  ]
+},
+// pentru limbi străine, orice provocare poate avea și: pronunta: &#x27;apple&#x27;</pre>
+</section>
+
+<section>
+  <h2><span class="n">8</span>Lista de verificare înainte de predare</h2>
+  <div class="scroll"><table><tbody><tr><td class="c"><span class="box"></span></td><td>Pagina lumii se deschide fără panoul roșu de erori.</td></tr><tr><td class="c"><span class="box"></span></td><td>Fiecare misiune poate fi jucată de la început până la rezultat.</td></tr><tr><td class="c"><span class="box"></span></td><td>Am greșit intenționat la fiecare provocare, iar indiciul ajută fără să dea răspunsul.</td></tr><tr><td class="c"><span class="box"></span></td><td>Textele nu au greșeli de ortografie și au diacritice (ă, â, î, ș, ț).</td></tr><tr><td class="c"><span class="box"></span></td><td>Butonul „Ascultă” citește corect textul (la limbi străine: pronunția cuvântului).</td></tr><tr><td class="c"><span class="box"></span></td><td>Pagina arată bine pe telefon (am încercat-o pe telefonul meu sau în modul mobil al browserului).</td></tr><tr><td class="c"><span class="box"></span></td><td>Elementul special funcționează și este folosit în cel puțin o misiune.</td></tr><tr><td class="c"><span class="box"></span></td><td>Profesorul disciplinei a verificat conținutul misiunilor.</td></tr><tr><td class="c"><span class="box"></span></td><td>În consola browserului (F12) nu apar erori roșii.</td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2><span class="n">9</span>Cum predai pe GitHub</h2>
+  <ol class="steps">
+    <li>Lucrezi pe ramura ta: <code>lume-stiinte</code>.</li>
+    <li>Modifici doar fișierele tale: <code>discipline/stiinte.html</code> și <code>js/tipuri/sortare.js</code>.</li>
+    <li>Faci un commit la fiecare oră de lucru, cu un mesaj clar, de exemplu „Adaug misiunea Tabla înmulțirii”.</li>
+    <li>La final deschizi un pull request către <code>main</code>. Profesorul îl verifică și îl unește, iar pagina se actualizează pe GitHub Pages.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">10</span>Evaluare</h2>
+  <div class="scroll"><table><thead><tr><th>Criteriu</th><th style="text-align:right">Puncte</th><th>Obținut</th></tr></thead>
+  <tbody><tr><td>Conținut corect, verificat și potrivit vârstei</td><td style="text-align:right">25</td><td style="width:90px"></td></tr><tr><td>Toate misiunile din tabel, cu câte 5 provocări și cel puțin 3 tipuri de exerciții</td><td style="text-align:right">15</td><td style="width:90px"></td></tr><tr><td>Elementul special funcționează și este folosit într-o misiune</td><td style="text-align:right">20</td><td style="width:90px"></td></tr><tr><td>Fără erori în panoul roșu și în consolă</td><td style="text-align:right">10</td><td style="width:90px"></td></tr><tr><td>Testare: lista de verificare completată și testul cu un copil</td><td style="text-align:right">10</td><td style="width:90px"></td></tr><tr><td>Lucrul pe GitHub: commit-uri regulate, pull request</td><td style="text-align:right">10</td><td style="width:90px"></td></tr><tr><td>Jurnalul de lucru cu AI și prezentarea finală</td><td style="text-align:right">10</td><td style="width:90px"></td></tr><tr><th>Total</th><th style="text-align:right">100</th><th></th></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2><span class="n">11</span>Jurnalul de lucru</h2>
+  <div class="scroll"><table class="journal"><thead><tr><th style="width:70px">Săpt.</th><th>Ce am lucrat</th><th>Ce am cerut AI-ului</th><th>Ce am corectat după AI</th></tr></thead>
+  <tbody><tr><td>1</td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td></tr><tr><td>5</td><td></td><td></td><td></td></tr><tr><td>6</td><td></td><td></td><td></td></tr></tbody></table></div>
+</section>
+</main>
+<footer><span>EduQuest Primar · fișa lumii Științele naturii</span><a class="noprint" href="../echipa.html">Toate fișele și pagina echipei</a></footer>
+</article>
+<script>
+{
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('button.copy'); if (!b) return;
+    const el = document.getElementById(b.dataset.copy); const text = el.textContent;
+    const ok = () => { b.textContent = 'Copiat'; setTimeout(() => b.textContent = 'Copiază promptul', 1500); };
+    const alege = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selectat: apasă Ctrl+C'; };
+    try { navigator.clipboard.writeText(text).then(ok, alege); } catch (e) { alege(); }
+  });
+}
+</script>
+</body>
+</html>

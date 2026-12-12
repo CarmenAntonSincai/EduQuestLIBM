@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geografie · EduQuest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/eduquest.css">
+</head>
+<body>
+<div id="app"></div>
+
+<!-- Motorul jocului: nu îl modifica. -->
+<script src="../js/motor.js"></script>
+<!-- Tipurile noi de exerciții se încarcă aici, după motor. -->
+<!-- de exemplu: <script src="../js/tipuri/numele-tipului.js"></script> -->
+<script>
+/* =====================================================================
+   LUMEA: GEOGRAFIE
+   Lucrează aici: Elevul 6. Fișa ta de lucru: fise/fisa-geografie.html
+
+   În acest fișier scrii doar DATE: misiuni și provocări.
+   Motorul (js/motor.js) le transformă în pagini de joc.
+
+   Tipuri de provocări gata făcute:
+     grila      alege un răspuns din mai multe variante
+     af         adevărat sau fals
+     scurt      copilul scrie răspunsul
+     ordine     copilul pune cartonașele în ordine
+     perechi    copilul potrivește perechile
+     robot      copilul programează robotul Bip pe o hartă
+   Plus tipurile încărcate mai sus, din js/tipuri/.
+
+   O misiune marcată deConstruit: true apare pe hartă ca „În curând”.
+   Când o scrii, șterge deConstruit și adaugă explicatie, exemplu și provocari.
+   Dacă greșești ceva, pagina îți arată sus un panou roșu cu problema.
+   ===================================================================== */
+EduQuest.lume({
+  id: 'geografie',
+  nume: 'Geografie',
+  descriere: 'Orientare, hărți, relieful și apele României.',
+  autor: 'Elevul 6 (scrie aici numele tău)',
+  misiuni: [
+    /* ---------- MISIUNEA DEMO ---------- */
+    {
+      id: 'geografie-punctele-cardinale',
+      clasa: 'IV',
+      titlu: 'Punctele cardinale',
+      poveste: 'Ofi s-a rătăcit în excursie. Are o busolă, dar nu știe s-o folosească. Hai să-l ajutăm să se orienteze!',
+      explicatie: 'Cele patru puncte cardinale sunt nordul (N), estul (E), sudul (S) și vestul (V). Soarele răsare la est și apune la vest. Acul busolei arată mereu spre nord.',
+      exemplu: 'Dacă stai cu fața spre nord, estul este în dreapta ta, vestul în stânga, iar sudul în spate.',
+      provocari: [
+        { tip: 'grila', intrebare: 'În ce parte răsare Soarele?', imagine: '🌅',
+          variante: ['la est', 'la vest', 'la nord', 'la sud'], corect: 0,
+          indiciu: 'Citește din nou explicația despre Soare.',
+          deCe: 'Soarele răsare la est și apune la vest.' },
+        { tip: 'perechi', intrebare: 'Potrivește litera de pe hartă cu punctul cardinal.',
+          perechi: [['N', 'nord'], ['E', 'est'], ['S', 'sud'], ['V', 'vest']],
+          indiciu: 'Fiecare literă este prima literă a cuvântului.',
+          deCe: 'N = nord, E = est, S = sud, V = vest.' },
+        { tip: 'af', intrebare: 'Acul busolei arată spre nord.', imagine: '🧭', corect: true,
+          indiciu: 'Așa se orientează exploratorii.',
+          deCe: 'Acul busolei arată mereu spre nord.' },
+        { tip: 'ordine', intrebare: 'Pornind de la nord, pune punctele cardinale în ordinea în care se mișcă acele ceasornicului.',
+          elemente: ['nord', 'est', 'sud', 'vest'],
+          indiciu: 'Pe hartă, după nord, la dreapta, vine estul.',
+          deCe: 'Ordinea este nord, est, sud, vest.' },
+        { tip: 'grila', intrebare: 'Stai cu fața spre nord. Ce punct cardinal ai în dreapta?',
+          variante: ['estul', 'vestul', 'sudul', 'nordul'], corect: 0,
+          indiciu: 'Uită-te la exemplul de la începutul misiunii.',
+          deCe: 'Cu fața spre nord, estul este în dreapta.' },
+        { tip: 'scurt', intrebare: 'Cum se numește fluviul care curge prin sudul României și se varsă în Marea Neagră?', raspunsuri: ['Dunărea', 'Dunăre', 'fluviul Dunărea'], sugestie: 'un singur cuvânt',
+          indiciu: 'Se varsă în mare printr-o deltă.',
+          deCe: 'Este Dunărea, care formează Delta Dunării.' }
+      ]
+    },
+    /* ---------- sfârșitul misiunii demo ---------- */
+
+    { clasa: 'IV', titlu: 'Orizontul local', deConstruit: true, idee: 'locul în care trăim' },
+    { clasa: 'IV', titlu: 'Harta și semnele ei', deConstruit: true, idee: 'semne convenționale, culori pe hartă' },
+    { clasa: 'IV', titlu: 'Relieful României', deConstruit: true, idee: 'munți, dealuri, câmpii' },
+    { clasa: 'IV', titlu: 'Apele României și Marea Neagră', deConstruit: true, idee: 'râuri, lacuri, Delta Dunării' }
+  ]
+});
+</script>
+</body>
+</html>

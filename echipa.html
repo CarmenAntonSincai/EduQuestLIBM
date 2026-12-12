@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Echipa EduQuest Primar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/eduquest.css">
+<style>
+.doc { max-width: 900px; margin: 0 auto; display: grid; gap: 22px; }
+.card { background: var(--surface); border: 2.5px solid var(--line); border-radius: 20px; padding: 22px 24px; box-shadow: 4px 4px 0 var(--shadow); display: grid; gap: 12px; min-width: 0; }
+.doc h1 { font-size: clamp(34px, 6vw, 48px); font-weight: 800; }
+.doc h2 { font-size: 26px; font-weight: 800; }
+.doc p, .doc li { font-size: 17px; max-width: 70ch; }
+.doc ol, .doc ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { border-bottom: 2px solid var(--soft); padding: 10px 8px; text-align: left; vertical-align: top; }
+th { font-size: 13.5px; color: var(--muted); }
+td .sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; background: var(--wc); margin-right: 8px; vertical-align: -1px; border: 1.5px solid var(--line); }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; background: var(--soft); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+pre { font-size: 13.5px; }
+.weeks { display: grid; gap: 8px; }
+.week { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 2px solid var(--soft); }
+.week b { font-family: var(--f-display); font-size: 19px; color: var(--lume-informatica); }
+.back { font-weight: 600; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+@media (max-width: 600px) {
+  .card { padding: 18px 16px; }
+  .stack thead { display: none; }
+  .stack tr { display: grid; padding-block: 10px; border-bottom: 2px solid var(--soft); }
+  .stack td { border: 0; padding: 3px 0 3px 7.5em; position: relative; }
+  .stack td::before { content: attr(data-l); position: absolute; left: 0; width: 7em; color: var(--muted); font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="back" href="index.html">← Înapoi la joc</a></header>
+  <main class="doc">
+    <section class="card">
+      <h1>Echipa EduQuest Primar</h1>
+      <p>Șase elevi de clasa a X-a construiesc, la Informatică și cu sprijinul agenților AI, un joc educațional pentru copiii din ciclul primar. Fiecare elev are o lume (disciplină), un fișier HTML al lui și o fișă de lucru. Elevul 6 are două lumi mai mici, Istorie și Geografie, pentru că ambele se studiază doar în clasa a IV-a.</p>
+    </section>
+
+    <section class="card">
+      <h2>Cine ce construiește</h2>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Elev</th><th>Lumea</th><th>Fișierul tău</th><th>Tip nou</th><th>Fișa</th></tr></thead>
+        <tbody>
+          <tr style="--wc:var(--lume-matematica)"><td data-l="Elev">Elevul 1</td><td data-l="Lumea"><span class="sw"></span>Matematică</td><td data-l="Fișier"><code>discipline/matematica.html</code></td><td data-l="Tip nou">calcul</td><td data-l="Fișa"><a href="fise/fisa-matematica.html">Deschide</a></td></tr>
+          <tr style="--wc:var(--lume-engleza)"><td data-l="Elev">Elevul 2</td><td data-l="Lumea"><span class="sw"></span>Limba engleză</td><td data-l="Fișier"><code>discipline/engleza.html</code></td><td data-l="Tip nou">dictare</td><td data-l="Fișa"><a href="fise/fisa-engleza.html">Deschide</a></td></tr>
+          <tr style="--wc:var(--lume-stiinte)"><td data-l="Elev">Elevul 3</td><td data-l="Lumea"><span class="sw"></span>Științele naturii</td><td data-l="Fișier"><code>discipline/stiinte.html</code></td><td data-l="Tip nou">sortare</td><td data-l="Fișa"><a href="fise/fisa-stiinte.html">Deschide</a></td></tr>
+          <tr style="--wc:var(--lume-franceza)"><td data-l="Elev">Elevul 4</td><td data-l="Lumea"><span class="sw"></span>Limba franceză</td><td data-l="Fișier"><code>discipline/franceza.html</code></td><td data-l="Tip nou">memorie</td><td data-l="Fișa"><a href="fise/fisa-franceza.html">Deschide</a></td></tr>
+          <tr style="--wc:var(--lume-informatica)"><td data-l="Elev">Elevul 5</td><td data-l="Lumea"><span class="sw"></span>Informatică</td><td data-l="Fișier"><code>discipline/informatica.html</code></td><td data-l="Tip nou">robot-bucle</td><td data-l="Fișa"><a href="fise/fisa-informatica.html">Deschide</a></td></tr>
+          <tr style="--wc:var(--lume-istorie)"><td data-l="Elev">Elevul 6</td><td data-l="Lumea"><span class="sw"></span>Istorie</td><td data-l="Fișier"><code>discipline/istorie.html</code></td><td data-l="Tip nou">axa (sau harta)</td><td data-l="Fișa"><a href="fise/fisa-istorie.html">Deschide</a></td></tr>
+          <tr style="--wc:var(--lume-geografie)"><td data-l="Elev">Elevul 6</td><td data-l="Lumea"><span class="sw"></span>Geografie</td><td data-l="Fișier"><code>discipline/geografie.html</code></td><td data-l="Tip nou">harta (sau axa)</td><td data-l="Fișa"><a href="fise/fisa-geografie.html">Deschide</a></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card">
+      <h2>Cum e construit proiectul</h2>
+      <p>Toate lumile folosesc același motor de joc. Elevii scriu doar date (misiuni) în fișierul lumii lor și câte un tip nou de exercițiu în <code>js/tipuri/</code>. Așa fiecare lucrează în fișierele lui, fără să strice munca celorlalți.</p>
+      <pre>eduquest-primar/
+├── index.html            pagina principală: harta celor 7 lumi
+├── echipa.html           pagina aceasta
+├── css/eduquest.css      stilurile comune și culorile lumilor
+├── js/motor.js           motorul jocului (se schimbă doar cu acordul profesorului)
+├── js/tipuri/            tipurile noi de exerciții, câte un fișier
+│   └── litera-lipsa.js   modelul după care le scrieți pe ale voastre
+├── discipline/           câte un fișier pentru fiecare lume
+└── fise/                 fișele de lucru</pre>
+    </section>
+
+    <section class="card">
+      <h2>Cum lucrăm pe GitHub</h2>
+      <ol>
+        <li>Profesorul vă adaugă ca colaboratori în depozitul proiectului.</li>
+        <li>Fiecare elev își face o ramură: <code>lume-matematica</code>, <code>lume-engleza</code> etc.</li>
+        <li>Modificați doar fișierul lumii voastre și fișierul tipului vostru nou.</li>
+        <li>Faceți un commit la fiecare oră de lucru, cu un mesaj clar.</li>
+        <li>La final deschideți un pull request către <code>main</code>. Profesorul îl verifică și îl unește.</li>
+        <li>Site-ul se publică automat din <code>main</code> prin GitHub Pages.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Reguli pentru lucrul cu AI</h2>
+      <ul>
+        <li>AI-ul vă ajută să scrieți primele variante de text, să găsiți idei și să înțelegeți erorile. Voi decideți ce rămâne.</li>
+        <li>Verificați orice informație în manual sau în programă. Profesorul disciplinei validează conținutul.</li>
+        <li>Nu scrieți în prompt date personale: nume reale, fotografii, adrese.</li>
+        <li>Fiecare elev ține un jurnal: ce a cerut AI-ului, ce a păstrat, ce a corectat.</li>
+        <li>Codul generat de AI trebuie să îl puteți explica linie cu linie la prezentare.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Calendar orientativ</h2>
+      <div class="weeks">
+        <div class="week"><b>Săpt. 1</b><span>Documentare: programa, manualele, discuția cu profesorii; ramura pe GitHub.</span></div>
+        <div class="week"><b>Săpt. 2</b><span>Primele 2 misiuni, scrise cu AI și verificate.</span></div>
+        <div class="week"><b>Săpt. 3</b><span>Restul misiunilor.</span></div>
+        <div class="week"><b>Săpt. 4</b><span>Tipul nou de exercițiu.</span></div>
+        <div class="week"><b>Săpt. 5</b><span>Testare, inclusiv cu copii din ciclul primar.</span></div>
+        <div class="week"><b>Săpt. 6</b><span>Pull request, jurnal și prezentarea finală.</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

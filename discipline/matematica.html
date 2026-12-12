@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matematică · EduQuest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/eduquest.css">
+</head>
+<body>
+<div id="app"></div>
+
+<!-- Motorul jocului: nu îl modifica. -->
+<script src="../js/motor.js"></script>
+<!-- Tipurile noi de exerciții se încarcă aici, după motor. -->
+<!-- de exemplu: <script src="../js/tipuri/numele-tipului.js"></script> -->
+<script>
+/* =====================================================================
+   LUMEA: MATEMATICĂ
+   Lucrează aici: Elevul 1. Fișa ta de lucru: fise/fisa-matematica.html
+
+   În acest fișier scrii doar DATE: misiuni și provocări.
+   Motorul (js/motor.js) le transformă în pagini de joc.
+
+   Tipuri de provocări gata făcute:
+     grila      alege un răspuns din mai multe variante
+     af         adevărat sau fals
+     scurt      copilul scrie răspunsul
+     ordine     copilul pune cartonașele în ordine
+     perechi    copilul potrivește perechile
+     robot      copilul programează robotul Bip pe o hartă
+   Plus tipurile încărcate mai sus, din js/tipuri/.
+
+   O misiune marcată deConstruit: true apare pe hartă ca „În curând”.
+   Când o scrii, șterge deConstruit și adaugă explicatie, exemplu și provocari.
+   Dacă greșești ceva, pagina îți arată sus un panou roșu cu problema.
+   ===================================================================== */
+EduQuest.lume({
+  id: 'matematica',
+  nume: 'Matematică',
+  descriere: 'Numere, adunări, ceasul și fracțiile, de la clasa pregătitoare la clasa a IV-a.',
+  autor: 'Elevul 1 (scrie aici numele tău)',
+  misiuni: [
+    { clasa: 'CP', titlu: 'Numărăm până la 10', deConstruit: true, idee: 'numărăm obiecte desenate' },
+
+    /* ---------- MISIUNEA DEMO: modelul după care le scrii pe celelalte ---------- */
+    {
+      id: 'matematica-adunari-20',
+      clasa: 'I',
+      titlu: 'Adunări până la 20',
+      poveste: 'Ofi a cules mere din livadă și vrea să afle câte are. Îl ajuți să le numere?',
+      explicatie: 'Când adunăm, punem numerele împreună și aflăm câte sunt în total. Semnul adunării este +. Rezultatul adunării se numește sumă.',
+      exemplu: '🍎🍎🍎 + 🍎🍎 = 5 mere, adică 3 + 2 = 5',
+      provocari: [
+        { tip: 'grila', intrebare: 'Câte mere sunt în total?', imagine: '🍎🍎🍎 + 🍎🍎🍎🍎',
+          variante: ['6', '7', '8', '5'], corect: 1,
+          indiciu: 'Numără merele din stânga, apoi continuă cu cele din dreapta.',
+          deCe: '3 mere și încă 4 mere fac 7 mere: 3 + 4 = 7.' },
+        { tip: 'af', intrebare: '7 + 3 = 10', corect: true,
+          indiciu: 'Pornește de la 7 și numără încă 3: 8, 9, 10.',
+          deCe: '7 + 3 = 10, deci este adevărat.' },
+        { tip: 'scurt', intrebare: 'Cât face 8 + 6?', raspunsuri: ['14'],
+          indiciu: '8 + 2 = 10, apoi mai adaugi 4.',
+          deCe: '8 + 6 = 14.' },
+        { tip: 'perechi', intrebare: 'Potrivește fiecare adunare cu rezultatul ei.',
+          perechi: [['5 + 5', '10'], ['9 + 3', '12'], ['6 + 7', '13'], ['4 + 11', '15']],
+          indiciu: 'Calculează pe rând fiecare adunare.',
+          deCe: '5 + 5 = 10, 9 + 3 = 12, 6 + 7 = 13, 4 + 11 = 15.' },
+        { tip: 'ordine', intrebare: 'Pune sumele în ordine, de la cea mai mică la cea mai mare.',
+          elemente: ['2 + 1', '4 + 4', '9 + 5', '10 + 9'],
+          indiciu: 'Calculează fiecare sumă, apoi compară rezultatele.',
+          deCe: '2 + 1 = 3, 4 + 4 = 8, 9 + 5 = 14, 10 + 9 = 19.' }
+      ]
+    },
+    /* ---------- sfârșitul misiunii demo ---------- */
+
+    { clasa: 'I', titlu: 'Scăderi până la 20', deConstruit: true, idee: 'obiecte care pleacă din imagine' },
+    { clasa: 'II', titlu: 'Adunări și scăderi până la 100', deConstruit: true, idee: 'calcul și probleme scurte' },
+    { clasa: 'II', titlu: 'Cât este ceasul?', deConstruit: true, idee: 'ore fixe și jumătăți' },
+    { clasa: 'III', titlu: 'Tabla înmulțirii', deConstruit: true, idee: 'înmulțiri și calcul rapid' },
+    { clasa: 'IV', titlu: 'Fracții simple', deConstruit: true, idee: 'jumătate, sfert, comparare' }
+  ]
+});
+</script>
+</body>
+</html>

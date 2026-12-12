@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EduQuest Primar</title>
+<meta name="claude:search" content="Joc educațional pentru clasele primare, cu șapte lumi: matematică, limba engleză, științele naturii, limba franceză, informatică, istorie și geografie. Copiii aleg o lume, joacă misiuni cu exerciții și adună XP, stele și stickere. Are aspect de caiet cu pătrățele și o bufniță ghid. Este o schiță de proiect școlar realizată de elevii de liceu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/eduquest.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="js/motor.js"></script>
+<script>
+/* =====================================================================
+   PAGINA PRINCIPALĂ: lista lumilor.
+   O lume nouă se adaugă aici (o linie) și primește un fișier în discipline/
+   și o culoare în css/eduquest.css (--lume-<id>).
+   ===================================================================== */
+EduQuest.harta([
+  { id: 'matematica',  nume: 'Matematică',        fisier: 'discipline/matematica.html',  clase: 'Clasa pregătitoare – a IV-a', descriere: 'Numere, adunări, ceasul și fracțiile' },
+  { id: 'engleza',     nume: 'Limba engleză',     fisier: 'discipline/engleza.html',     clase: 'Clasa pregătitoare – a IV-a', descriere: 'Primele cuvinte: fructe, culori, animale' },
+  { id: 'stiinte',     nume: 'Științele naturii', fisier: 'discipline/stiinte.html',     clase: 'Clasa pregătitoare – a IV-a', descriere: 'Apa, plantele, corpul și Sistemul solar' },
+  { id: 'franceza',    nume: 'Limba franceză',    fisier: 'discipline/franceza.html',    clase: 'Clasele I – a IV-a',          descriere: 'Bonjour! Culori, numere și animale' },
+  { id: 'informatica', nume: 'Informatică',       fisier: 'discipline/informatica.html', clase: 'Clasa pregătitoare – a IV-a', descriere: 'Algoritmi și programe pentru robotul Bip' },
+  { id: 'istorie',     nume: 'Istorie',           fisier: 'discipline/istorie.html',     clase: 'Clasa a IV-a',                descriere: 'Timpul, izvoarele și marile personalități' },
+  { id: 'geografie',   nume: 'Geografie',         fisier: 'discipline/geografie.html',   clase: 'Clasa a IV-a',                descriere: 'Orientare, hărți, relief și ape' }
+]);
+</script>
+</body>
+</html>

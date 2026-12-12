@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Limba engleză · EduQuest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/eduquest.css">
+</head>
+<body>
+<div id="app"></div>
+
+<!-- Motorul jocului: nu îl modifica. -->
+<script src="../js/motor.js"></script>
+<!-- Tipurile noi de exerciții se încarcă aici, după motor. -->
+<script src="../js/tipuri/litera-lipsa.js"></script>
+<script>
+/* =====================================================================
+   LUMEA: LIMBA ENGLEZĂ
+   Lucrează aici: Elevul 2. Fișa ta de lucru: fise/fisa-engleza.html
+
+   În acest fișier scrii doar DATE: misiuni și provocări.
+   Motorul (js/motor.js) le transformă în pagini de joc.
+
+   Tipuri de provocări gata făcute:
+     grila      alege un răspuns din mai multe variante
+     af         adevărat sau fals
+     scurt      copilul scrie răspunsul
+     ordine     copilul pune cartonașele în ordine
+     perechi    copilul potrivește perechile
+     robot      copilul programează robotul Bip pe o hartă
+   Plus tipurile încărcate mai sus, din js/tipuri/.
+
+   O misiune marcată deConstruit: true apare pe hartă ca „În curând”.
+   Când o scrii, șterge deConstruit și adaugă explicatie, exemplu și provocari.
+   Dacă greșești ceva, pagina îți arată sus un panou roșu cu problema.
+   ===================================================================== */
+EduQuest.lume({
+  id: 'engleza',
+  nume: 'Limba engleză',
+  descriere: 'Primele cuvinte în engleză: le auzi, le citești și le scrii.',
+  autor: 'Elevul 2 (scrie aici numele tău)',
+  limba: 'en-GB',   // limba în care se citesc cuvintele de la „pronunta”
+  misiuni: [
+    { clasa: 'CP', titlu: 'Colours', deConstruit: true, idee: 'culorile' },
+
+    /* ---------- MISIUNEA DEMO ---------- */
+    {
+      id: 'engleza-fruits',
+      clasa: 'I',
+      titlu: 'Fruits: fructele',
+      poveste: 'Ofi a ajuns la o piață din Londra. Vânzătorul vorbește doar engleză. Hai să învățăm cum se numesc fructele!',
+      explicatie: 'În engleză, fructele au nume noi. Apasă pe cuvânt ca să-l auzi, apoi spune-l și tu cu voce tare.',
+      exemplu: 'apple = măr, banana = banană, pear = pară',
+      provocari: [
+        { tip: 'grila', intrebare: 'Ascultă cuvântul. Ce fruct este?', pronunta: 'apple',
+          variante: ['🍎 măr', '🍌 banană', '🍇 struguri', '🍐 pară'], corect: 0,
+          indiciu: 'Apple începe cu litera A.',
+          deCe: 'Apple înseamnă măr.' },
+        { tip: 'perechi', intrebare: 'Potrivește cuvântul în engleză cu imaginea.',
+          perechi: [['banana', '🍌'], ['grapes', '🍇'], ['orange', '🍊'], ['strawberry', '🍓']],
+          indiciu: 'Banana seamănă cu banană. Strawberry este cel mai lung cuvânt.',
+          deCe: 'banana = banană, grapes = struguri, orange = portocală, strawberry = căpșună.' },
+        { tip: 'af', intrebare: '„Cherry” înseamnă cireașă.', imagine: '🍒', pronunta: 'cherry', corect: true,
+          indiciu: 'Ascultă cuvântul și uită-te la imagine.',
+          deCe: 'Cherry înseamnă cireașă.' },
+        { tip: 'litera-lipsa', intrebare: 'Cum se spune „pară” în engleză? Ce literă lipsește?', imagine: '🍐', pronunta: 'pear',
+          cuvant: 'pear', lipsa: 1, variante: ['a', 'e', 'i'],
+          indiciu: 'Ascultă cuvântul: p, apoi o literă, apoi a, r.',
+          deCe: 'Pară se scrie pear: p-e-a-r.' },
+        { tip: 'scurt', intrebare: 'Scrie în engleză numele acestui fruct.', imagine: '🍌', raspunsuri: ['banana'], sugestie: 'un singur cuvânt',
+          indiciu: 'Seamănă foarte mult cu numele în română.',
+          deCe: 'Banană se spune banana.' }
+      ]
+    },
+    /* ---------- sfârșitul misiunii demo ---------- */
+
+    { clasa: 'I', titlu: 'Numbers 1–10', deConstruit: true, idee: 'numerele de la 1 la 10' },
+    { clasa: 'I', titlu: 'Animals', deConstruit: true, idee: 'animale de la fermă și din pădure' },
+    { clasa: 'II', titlu: 'My family', deConstruit: true, idee: 'membrii familiei' },
+    { clasa: 'III', titlu: 'My school', deConstruit: true, idee: 'obiecte din ghiozdan și din clasă' },
+    { clasa: 'IV', titlu: 'Food and drinks', deConstruit: true, idee: 'I like… / I don’t like…' }
+  ]
+});
+</script>
+</body>
+</html>

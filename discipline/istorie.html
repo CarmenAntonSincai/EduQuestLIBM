@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Istorie · EduQuest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/eduquest.css">
+</head>
+<body>
+<div id="app"></div>
+
+<!-- Motorul jocului: nu îl modifica. -->
+<script src="../js/motor.js"></script>
+<!-- Tipurile noi de exerciții se încarcă aici, după motor. -->
+<!-- de exemplu: <script src="../js/tipuri/numele-tipului.js"></script> -->
+<script>
+/* =====================================================================
+   LUMEA: ISTORIE
+   Lucrează aici: Elevul 6. Fișa ta de lucru: fise/fisa-istorie.html
+
+   În acest fișier scrii doar DATE: misiuni și provocări.
+   Motorul (js/motor.js) le transformă în pagini de joc.
+
+   Tipuri de provocări gata făcute:
+     grila      alege un răspuns din mai multe variante
+     af         adevărat sau fals
+     scurt      copilul scrie răspunsul
+     ordine     copilul pune cartonașele în ordine
+     perechi    copilul potrivește perechile
+     robot      copilul programează robotul Bip pe o hartă
+   Plus tipurile încărcate mai sus, din js/tipuri/.
+
+   O misiune marcată deConstruit: true apare pe hartă ca „În curând”.
+   Când o scrii, șterge deConstruit și adaugă explicatie, exemplu și provocari.
+   Dacă greșești ceva, pagina îți arată sus un panou roșu cu problema.
+   ===================================================================== */
+EduQuest.lume({
+  id: 'istorie',
+  nume: 'Istorie',
+  descriere: 'Trecutul oamenilor: timpul, izvoarele istorice și marile personalități.',
+  autor: 'Elevul 6 (scrie aici numele tău)',
+  misiuni: [
+    /* ---------- MISIUNEA DEMO ---------- */
+    {
+      id: 'istorie-timpul-izvoarele',
+      clasa: 'IV',
+      titlu: 'Timpul și izvoarele istoriei',
+      poveste: 'Ofi a găsit în podul bunicilor o cutie cu fotografii vechi, o monedă și o scrisoare. Ce ne spun ele despre trecut?',
+      explicatie: 'Istoria studiază trecutul oamenilor. Despre trecut aflăm din izvoare istorice: izvoare scrise (cărți vechi, scrisori, documente), izvoare materiale (monede, unelte, vase, clădiri) și izvoare orale (povestirile bătrânilor). Timpul îl măsurăm în ani, secole (100 de ani) și milenii (1000 de ani).',
+      exemplu: 'O monedă veche găsită în pământ este un izvor material. Povestea bunicului despre copilăria lui este un izvor oral.',
+      provocari: [
+        { tip: 'grila', intrebare: 'Ce studiază istoria?',
+          variante: ['trecutul oamenilor', 'vremea de mâine', 'plantele și animalele', 'numerele'], corect: 0,
+          indiciu: 'Gândește-te la cutia din podul bunicilor.',
+          deCe: 'Istoria studiază trecutul oamenilor.' },
+        { tip: 'perechi', intrebare: 'Potrivește fiecare obiect cu felul de izvor istoric.',
+          perechi: [['o scrisoare veche', 'izvor scris'], ['o monedă veche', 'izvor material'], ['povestea bunicului', 'izvor oral']],
+          indiciu: 'Oral înseamnă „spus cu gura”.',
+          deCe: 'Scrisoarea este un izvor scris, moneda este un izvor material, iar povestea bunicului este un izvor oral.' },
+        { tip: 'af', intrebare: 'Un secol are 100 de ani.', corect: true,
+          indiciu: 'Uită-te din nou la explicația de la început.',
+          deCe: 'Un secol are 100 de ani.' },
+        { tip: 'scurt', intrebare: 'Câți ani are un mileniu? Scrie numărul.', raspunsuri: ['1000', 'o mie', 'una mie'],
+          indiciu: 'Un mileniu are de zece ori mai mulți ani decât un secol.',
+          deCe: 'Un mileniu are 1000 de ani.' },
+        { tip: 'ordine', intrebare: 'Pune în ordine, de la cel mai vechi la cel mai nou.',
+          elemente: ['bunicii mei erau copii', 'părinții mei erau copii', 'eu sunt copil'],
+          indiciu: 'Bunicii s-au născut primii.',
+          deCe: 'Întâi au fost copii bunicii, apoi părinții, iar acum ești tu.' }
+      ]
+    },
+    /* ---------- sfârșitul misiunii demo ---------- */
+
+    { clasa: 'IV', titlu: 'Familia mea și arborele genealogic', deConstruit: true, idee: 'generații, rude, arbore' },
+    { clasa: 'IV', titlu: 'Dacii și romanii', deConstruit: true, idee: 'Burebista, Decebal, Traian' },
+    { clasa: 'IV', titlu: 'Ștefan cel Mare și Mihai Viteazul', deConstruit: true, idee: 'domnitori și fapte importante' },
+    { clasa: 'IV', titlu: 'Marea Unire din 1918', deConstruit: true, idee: '1 Decembrie, Ziua Națională' }
+  ]
+});
+</script>
+</body>
+</html>

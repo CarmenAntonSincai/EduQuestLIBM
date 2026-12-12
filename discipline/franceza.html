@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Limba franceză · EduQuest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/eduquest.css">
+</head>
+<body>
+<div id="app"></div>
+
+<!-- Motorul jocului: nu îl modifica. -->
+<script src="../js/motor.js"></script>
+<!-- Tipurile noi de exerciții se încarcă aici, după motor. -->
+<!-- de exemplu: <script src="../js/tipuri/numele-tipului.js"></script> -->
+<script>
+/* =====================================================================
+   LUMEA: LIMBA FRANCEZĂ
+   Lucrează aici: Elevul 4. Fișa ta de lucru: fise/fisa-franceza.html
+
+   În acest fișier scrii doar DATE: misiuni și provocări.
+   Motorul (js/motor.js) le transformă în pagini de joc.
+
+   Tipuri de provocări gata făcute:
+     grila      alege un răspuns din mai multe variante
+     af         adevărat sau fals
+     scurt      copilul scrie răspunsul
+     ordine     copilul pune cartonașele în ordine
+     perechi    copilul potrivește perechile
+     robot      copilul programează robotul Bip pe o hartă
+   Plus tipurile încărcate mai sus, din js/tipuri/.
+
+   O misiune marcată deConstruit: true apare pe hartă ca „În curând”.
+   Când o scrii, șterge deConstruit și adaugă explicatie, exemplu și provocari.
+   Dacă greșești ceva, pagina îți arată sus un panou roșu cu problema.
+   ===================================================================== */
+EduQuest.lume({
+  id: 'franceza',
+  nume: 'Limba franceză',
+  descriere: 'Bonjour ! Primele cuvinte în franceză: culori, numere și animale.',
+  autor: 'Elevul 4 (scrie aici numele tău)',
+  limba: 'fr-FR',   // limba în care se citesc cuvintele de la „pronunta”
+  misiuni: [
+    /* ---------- MISIUNEA DEMO ---------- */
+    {
+      id: 'franceza-les-couleurs',
+      clasa: 'I',
+      titlu: 'Les couleurs: culorile',
+      poveste: 'Ofi pictează un curcubeu pentru un prieten din Paris. Ca să-i scrie o felicitare, are nevoie de culori în franceză!',
+      explicatie: 'În franceză, culorile au nume noi. Apasă pe cuvânt ca să-l auzi. Atenție: în franceză, unele litere de la sfârșitul cuvântului nu se citesc.',
+      exemplu: 'rouge = roșu, bleu = albastru, vert = verde, jaune = galben',
+      provocari: [
+        { tip: 'grila', intrebare: 'Ascultă cuvântul. Ce culoare este?', pronunta: 'rouge',
+          variante: ['🟥 roșu', '🟦 albastru', '🟩 verde', '🟨 galben'], corect: 0,
+          indiciu: 'Rouge seamănă puțin cu cuvântul „roșu”.',
+          deCe: 'Rouge înseamnă roșu.' },
+        { tip: 'perechi', intrebare: 'Potrivește culoarea în franceză cu pătrățelul colorat.',
+          perechi: [['bleu', '🟦'], ['vert', '🟩'], ['jaune', '🟨'], ['noir', '⬛']],
+          indiciu: 'Noir înseamnă negru, ca noaptea.',
+          deCe: 'bleu = albastru, vert = verde, jaune = galben, noir = negru.' },
+        { tip: 'af', intrebare: '„Blanc” înseamnă alb.', imagine: '⬜', pronunta: 'blanc', corect: true,
+          indiciu: 'Gândește-te la zăpadă.',
+          deCe: 'Blanc înseamnă alb.' },
+        { tip: 'scurt', intrebare: 'Scrie în franceză numele acestei culori.', imagine: '🟩', raspunsuri: ['vert'], sugestie: 'un singur cuvânt',
+          indiciu: 'Are 4 litere și începe cu v.',
+          deCe: 'Verde se spune vert.' },
+        { tip: 'grila', intrebare: 'De ce culoare este banana? Alege cuvântul francez.', imagine: '🍌',
+          variante: ['jaune', 'rouge', 'bleu', 'noir'], corect: 0,
+          indiciu: 'Banana coaptă este galbenă.',
+          deCe: 'Banana este galbenă: jaune.' }
+      ]
+    },
+    /* ---------- sfârșitul misiunii demo ---------- */
+
+    { clasa: 'I', titlu: 'Bonjour ! Salutul', deConstruit: true, idee: 'bonjour, au revoir, merci' },
+    { clasa: 'I', titlu: 'Les nombres 1–10', deConstruit: true, idee: 'numerele de la 1 la 10' },
+    { clasa: 'II', titlu: 'Les animaux', deConstruit: true, idee: 'animale cunoscute' },
+    { clasa: 'II', titlu: 'La famille', deConstruit: true, idee: 'membrii familiei' },
+    { clasa: 'III', titlu: 'Les fruits', deConstruit: true, idee: 'fructe și „j’aime”' },
+    { clasa: 'IV', titlu: 'Les jours de la semaine', deConstruit: true, idee: 'zilele săptămânii' }
+  ]
+});
+</script>
+</body>
+</html>

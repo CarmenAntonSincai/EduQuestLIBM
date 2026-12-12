@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Științele naturii · EduQuest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/eduquest.css">
+</head>
+<body>
+<div id="app"></div>
+
+<!-- Motorul jocului: nu îl modifica. -->
+<script src="../js/motor.js"></script>
+<!-- Tipurile noi de exerciții se încarcă aici, după motor. -->
+<!-- de exemplu: <script src="../js/tipuri/numele-tipului.js"></script> -->
+<script>
+/* =====================================================================
+   LUMEA: ȘTIINȚELE NATURII
+   Lucrează aici: Elevul 3. Fișa ta de lucru: fise/fisa-stiinte.html
+
+   În acest fișier scrii doar DATE: misiuni și provocări.
+   Motorul (js/motor.js) le transformă în pagini de joc.
+
+   Tipuri de provocări gata făcute:
+     grila      alege un răspuns din mai multe variante
+     af         adevărat sau fals
+     scurt      copilul scrie răspunsul
+     ordine     copilul pune cartonașele în ordine
+     perechi    copilul potrivește perechile
+     robot      copilul programează robotul Bip pe o hartă
+   Plus tipurile încărcate mai sus, din js/tipuri/.
+
+   O misiune marcată deConstruit: true apare pe hartă ca „În curând”.
+   Când o scrii, șterge deConstruit și adaugă explicatie, exemplu și provocari.
+   Dacă greșești ceva, pagina îți arată sus un panou roșu cu problema.
+   ===================================================================== */
+EduQuest.lume({
+  id: 'stiinte',
+  nume: 'Științele naturii',
+  descriere: 'Apa, plantele, animalele, corpul omenesc și Sistemul solar.',
+  autor: 'Elevul 3 (scrie aici numele tău)',
+  misiuni: [
+    { clasa: 'CP', titlu: 'Anotimpurile', deConstruit: true, idee: 'ce se schimbă în natură' },
+    { clasa: 'II', titlu: 'Animale domestice și sălbatice', deConstruit: true, idee: 'unde trăiesc și ce mănâncă' },
+
+    /* ---------- MISIUNEA DEMO ---------- */
+    {
+      id: 'stiinte-starile-apei',
+      clasa: 'III',
+      titlu: 'Stările apei',
+      poveste: 'Ofi a lăsat un pahar cu cuburi de gheață pe pervaz, la soare. După o oră, paharul era plin cu apă. Ce s-a întâmplat?',
+      explicatie: 'Apa poate fi în trei stări: solidă (gheața), lichidă (apa din pahar) și gazoasă (vaporii). Când o încălzim, gheața se topește și devine apă. Apa încălzită se evaporă și devine vapori. Când o răcim foarte tare, apa îngheață.',
+      exemplu: 'Iarna, apa din băltoace îngheață. Vara, băltoacele se usucă, pentru că apa se evaporă.',
+      provocari: [
+        { tip: 'grila', intrebare: 'În ce stare este gheața?', imagine: '🧊',
+          variante: ['solidă', 'lichidă', 'gazoasă'], corect: 0,
+          indiciu: 'Gheața este tare și o poți ține în mână.',
+          deCe: 'Gheața este apă în stare solidă.' },
+        { tip: 'af', intrebare: 'Când încălzim gheața, ea se topește și devine apă.', corect: true,
+          indiciu: 'Gândește-te la un cub de gheață ținut în palmă.',
+          deCe: 'Căldura topește gheața, iar ea devine apă lichidă.' },
+        { tip: 'perechi', intrebare: 'Potrivește fiecare cuvânt cu ce se întâmplă.',
+          perechi: [['topire', 'gheața devine apă'], ['înghețare', 'apa devine gheață'], ['evaporare', 'apa devine vapori']],
+          indiciu: 'Topirea are nevoie de căldură, înghețarea de frig.',
+          deCe: 'Topire: din gheață în apă. Înghețare: din apă în gheață. Evaporare: din apă în vapori.' },
+        { tip: 'ordine', intrebare: 'Încălzim un cub de gheață tot mai tare. Pune în ordine ce vedem.',
+          elemente: ['gheață', 'apă', 'vapori'],
+          indiciu: 'Gheața se topește prima.',
+          deCe: 'Gheața se topește și devine apă, iar apa încălzită devine vapori.' },
+        { tip: 'scurt', intrebare: 'Cum se numește procesul prin care apa devine vapori?', raspunsuri: ['evaporare', 'evaporarea'], sugestie: 'un singur cuvânt',
+          indiciu: 'Începe cu „e”, ca în exemplul cu băltoacele.',
+          deCe: 'Procesul se numește evaporare.' }
+      ]
+    },
+    /* ---------- sfârșitul misiunii demo ---------- */
+
+    { clasa: 'III', titlu: 'Părțile plantei', deConstruit: true, idee: 'rădăcină, tulpină, frunză, floare, fruct' },
+    { clasa: 'III', titlu: 'Cele cinci simțuri', deConstruit: true, idee: 'ce simțim cu fiecare organ' },
+    { clasa: 'IV', titlu: 'Sistemul solar', deConstruit: true, idee: 'Soarele și cele 8 planete' },
+    { clasa: 'IV', titlu: 'Circuitul apei în natură', deConstruit: true, idee: 'evaporare, nori, ploaie' }
+  ]
+});
+</script>
+</body>
+</html>
