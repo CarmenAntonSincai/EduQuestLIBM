@@ -19,8 +19,22 @@ js/motor.js           motorul jocului (tipuri de exerciții, XP, stele, progres)
 js/tipuri/            tipurile noi de exerciții, câte un fișier
   litera-lipsa.js     modelul pentru tipurile noi
 discipline/           câte un fișier HTML pentru fiecare lume (fișierul elevului)
+codequest/            jocurile CodeQuest, câte un fișier HTML autonom
 fise/                 fișele de lucru ale elevilor
 ```
+
+## Jocurile CodeQuest
+
+Pe pagina principală apar și patru jocuri întregi, făcute de elevi și aduse la același design (culori turcoaz, galben, portocaliu și mov, fundal de caiet cu pătrățele, personaj ghid, insigne):
+
+| Joc | Disciplina | Fișierul |
+| --- | --- | --- |
+| 🌍 Expediția Naturii cu Domnul Gabi | Științe ale naturii, clasa a III-a | `codequest/biologie.html` |
+| 💬 English Adventure cu robotul Byte | Limba engleză, clasa a III-a | `codequest/engleza.html` |
+| 🎴 Cartonașele magice cu bufnița Ofi | Matematică, cele patru operații | `codequest/matematica3.html` |
+| 🛡️ Misiunea Cyber cu Agentul Scut | Informatică, clasele V–VIII | `codequest/informatica_cyber.html` |
+
+Un joc nou se adaugă în folderul `codequest/` și pe o linie în lista de jocuri din `index.html`.
 
 ## Cine ce construiește
 

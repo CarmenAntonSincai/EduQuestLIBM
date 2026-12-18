@@ -13,7 +13,7 @@
 
    Ce oferă motorul (obiectul global EduQuest):
      EduQuest.lume(definitie)   desenează pagina unei lumi (discipline)
-     EduQuest.harta(lumi)       desenează pagina principală (index.html)
+     EduQuest.harta(lumi, jocuri) desenează pagina principală (index.html); jocuri = jocurile CodeQuest
      EduQuest.tip(nume, def)    înregistrează un tip de exercițiu
      EduQuest.util              funcții ajutătoare: esc, amesteca, norm, vorbeste, icon
 
@@ -320,9 +320,12 @@
 
   function montaza() {
     const gazda = document.getElementById('app') || document.body;
-    gazda.innerHTML = `<div class="wrap">
+    const simboluri = ['⭐', '📚', '✏️', '🌍', '🔢', '🎨', '🦉', '💡', '🧩', '🎵'];
+    const plutitoare = Array.from({ length: 16 }, (_, i) =>
+      `<span style="left:${(Math.random() * 94).toFixed(1)}%;top:${(Math.random() * 90).toFixed(1)}%;font-size:${Math.round(26 + Math.random() * 32)}px;animation-duration:${(6 + Math.random() * 7).toFixed(1)}s;animation-delay:-${(Math.random() * 8).toFixed(1)}s">${simboluri[i % simboluri.length]}</span>`).join('');
+    gazda.innerHTML = `<div class="floaters" aria-hidden="true">${plutitoare}</div><div class="wrap">
       <header class="top">
-        <a class="brand" href="${radacina}index.html" aria-label="EduQuest, pagina principală">${bufnita(48)}<span><b>EduQuest</b><small>pentru clasele primare</small></span></a>
+        <a class="brand" href="${radacina}index.html" aria-label="EduQuest, pagina principală">${bufnita(44)}<span><b>EduQuest</b><small>pentru clasele primare</small></span></a>
         <div class="player" aria-live="polite"><span class="lvl" id="eq-nivel"></span><span class="xpbox"><span class="xpbar"><i id="eq-xp"></i></span><span class="xptext" id="eq-xptext"></span></span></div>
       </header>
       <main id="eq-main"></main></div>`;
@@ -556,7 +559,7 @@
   }
 
   /* ---------------- pagina principală ---------------- */
-  const TEXT_SALUT = 'Salut! Eu sunt Ofi, bufnița exploratoare. Alege o lume și pornește în prima misiune. Fiecare răspuns corect îți aduce puncte, iar misiunile terminate îți dau stele și stickere.';
+  const TEXT_SALUT = 'Salut! Eu sunt Ofi, bufnița exploratoare. Alege un joc și pornește în aventură. Fiecare răspuns corect îți aduce puncte, iar la final primești insigne.';
   let LUMI = [];
   function hartaRandeaza() {
     actualizeazaAntet();
@@ -567,25 +570,50 @@
     const card = w => {
       const s = stat(w.id);
       return `<a class="world" href="${esc(w.fisier)}" style="--wc:var(--lume-${esc(w.id)}, var(--lume-implicit))">
-        <div class="band">${insigna(w.id, 44, 'var(--surface)').replace('style="color:var(--on-world)"', 'style="color:var(--wc)"')}<h2>${esc(w.nume)}</h2></div>
+        <div class="band">${insigna(w.id, 46)}<h2>${esc(w.nume)}</h2></div>
         <div class="wbody"><p>${esc(w.descriere)}</p><p class="cls">${esc(w.clase)}</p>
           ${s.misiuni ? `<div class="wprog">${stea(true, 20)} ${s.stele} stele · ${s.misiuni} ${s.misiuni === 1 ? 'misiune gata' : 'misiuni gata'}</div>` : `<div class="wprog nou">Încă neexplorată</div>`}</div></a>`;
     };
+    const joc = j => `<a class="game" href="${esc(j.fisier)}" style="--wc:${esc(j.culoare || 'var(--turq)')}">
+        <span class="ic" aria-hidden="true">${esc(j.icon || '🎮')}</span><h2>${esc(j.nume)}</h2>
+        <p>${esc(j.descriere)}</p><span class="who">${esc(j.clase)}</span><span class="btn go">Joacă ➜</span></a>`;
     const sticker = w => {
       const on = stat(w.id).misiuni > 0;
       return `<div class="sticker ${on ? '' : 'off'}">${insigna(w.id, 72)}<span>${on ? esc(w.nume) : 'Termină o misiune'}</span></div>`;
     };
     main.innerHTML = `
-      <section class="hello">${bufnita(76)}<div class="bubble"><b>Salut! Eu sunt Ofi.</b><p>Alege o lume și pornește în prima misiune. Fiecare răspuns corect îți aduce puncte, iar misiunile terminate îți dau stele și stickere.</p>${btnAsculta('salut', 'Ascultă ce spune Ofi')}</div></section>
-      <section class="worlds" aria-label="Lumile">${LUMI.map(card).join('')}</section>
-      <h2 class="section-title">Albumul tău cu stickere</h2>
-      <section class="stickers">${LUMI.map(sticker).join('')}</section>
-      <footer class="note"><p>EduQuest Primar este construit de elevii clasei a X-a la Informatică, cu ajutorul agenților AI. Conținutul fiecărei lumi este verificat de profesori.</p>
-        <span class="row"><a href="echipa.html">Pentru echipa de proiect</a><button class="linkbtn" data-act="reset">Șterge progresul</button></span></footer>`;
+      <section class="panel" aria-labelledby="eq-titlu">
+        <div class="hero-top">${bufnita(116).replace('<svg ', '<svg class="mascot" ')}
+          <div class="hero-title"><p class="kicker">EduQuest • Clasele pregătitoare – a IV-a</p>
+            <h1 id="eq-titlu">EduQuest Primar <span>– misiuni, jocuri și insigne pentru cei mici</span></h1></div></div>
+        <div class="hero-body">
+          <p class="lead">Salut! Eu sunt <strong>bufnița Ofi</strong>. Alege un joc și pornește în aventură. Fiecare răspuns corect îți aduce <strong>puncte</strong>, iar la final primești <strong>insigne</strong>.</p>
+          <ul class="howto">
+            <li><span aria-hidden="true">🎮</span> Alege un joc: științe, engleză, matematică sau informatică.</li>
+            <li><span aria-hidden="true">🦉</span> Fiecare joc are un personaj care te ghidează.</li>
+            <li><span aria-hidden="true">⭐</span> Strânge puncte și deblochează insigne.</li>
+            <li><span aria-hidden="true">🏠</span> Butonul „EduQuest” te aduce înapoi aici.</li>
+          </ul>
+          <div class="row">${btnAsculta('salut', 'Ascultă ce spune Ofi')}</div>
+        </div>
+      </section>
+      ${LUMI.length ? `<h2 class="section-title">🗺️ Lumile EduQuest</h2>
+      <p class="section-sub">Câte o lume pentru fiecare disciplină, cu misiuni pe clase.</p>
+      <section class="worlds" aria-label="Lumile">${LUMI.map(card).join('')}</section>` : ''}
+      ${JOCURI.length ? `<h2 class="section-title">🎮 Jocuri CodeQuest</h2>
+      <p class="section-sub">Aventuri întregi, cu personaje, provocări și insigne, făcute de elevii noștri.</p>
+      <section class="games" aria-label="Jocuri CodeQuest">${JOCURI.map(joc).join('')}</section>` : ''}
+      ${LUMI.length ? `<h2 class="section-title">🏅 Insignele tale</h2>
+      <section class="stickers">${LUMI.map(sticker).join('')}</section>` : ''}
+      <footer class="note"><p>EduQuest Primar este construit de elevii clasei a X-a la Informatică, cu ajutorul agenților AI. Conținutul fiecărui joc este verificat de profesori.</p>
+        <span class="row"><a href="echipa.html">Pentru echipa de proiect</a>${LUMI.length ? '<button class="linkbtn" data-act="reset">Șterge progresul</button>' : ''}</span></footer>`;
   }
-  function harta(lumi) {
-    LUMI = Array.isArray(lumi) ? lumi : []; radacina = '';
-    montaza(); hartaRandeaza();
+  let JOCURI = [];
+  function harta(lumi, jocuri) {
+    LUMI = Array.isArray(lumi) ? lumi : []; JOCURI = Array.isArray(jocuri) ? jocuri : []; radacina = '';
+    montaza();
+    if (!LUMI.length) document.querySelector('.top .player')?.remove(); /* fără lumi: punctele se strâng în fiecare joc */
+    hartaRandeaza();
   }
 
   window.EduQuest = {

@@ -6,11 +6,12 @@
 <title>Echipa EduQuest Primar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
 <link rel="stylesheet" href="css/eduquest.css">
 <style>
 .doc { max-width: 900px; margin: 0 auto; display: grid; gap: 22px; }
-.card { background: var(--surface); border: 2.5px solid var(--line); border-radius: 20px; padding: 22px 24px; box-shadow: 4px 4px 0 var(--shadow); display: grid; gap: 12px; min-width: 0; }
+.card { background: #fff; border: 0; border-top: 10px solid var(--turq); border-radius: var(--radius); padding: 20px 24px 22px; box-shadow: var(--shadow); display: grid; gap: 12px; min-width: 0; }
+.card:nth-child(4n+2) { border-top-color: var(--yellow); } .card:nth-child(4n+3) { border-top-color: var(--orange); } .card:nth-child(4n) { border-top-color: var(--purple); }
 .doc h1 { font-size: clamp(34px, 6vw, 48px); font-weight: 800; }
 .doc h2 { font-size: 26px; font-weight: 800; }
 .doc p, .doc li { font-size: 17px; max-width: 70ch; }
@@ -18,7 +19,7 @@
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
 th, td { border-bottom: 2px solid var(--soft); padding: 10px 8px; text-align: left; vertical-align: top; }
-th { font-size: 13.5px; color: var(--muted); }
+th { font-size: 13.5px; color: var(--turq-d); }
 td .sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; background: var(--wc); margin-right: 8px; vertical-align: -1px; border: 1.5px solid var(--line); }
 code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; background: var(--soft); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
 pre { font-size: 13.5px; }
@@ -37,7 +38,7 @@ pre { font-size: 13.5px; }
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><a class="back" href="index.html">← Înapoi la joc</a></header>
+  <header class="top"><a class="btn" href="index.html" style="min-height:44px;padding:6px 18px">← Înapoi la EduQuest</a></header>
   <main class="doc">
     <section class="card">
       <h1>Echipa EduQuest Primar</h1>
@@ -61,6 +62,20 @@ pre { font-size: 13.5px; }
     </section>
 
     <section class="card">
+      <h2>Jocurile CodeQuest</h2>
+      <p>Pe lângă lumile EduQuest, proiectul are patru jocuri întregi, făcute de elevi și aduse la același design. Fiecare este un singur fișier în folderul <code>codequest/</code> și are un buton „🏠 EduQuest” care duce înapoi la pagina principală.</p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Joc</th><th>Disciplina</th><th>Fișierul</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Joc">🌍 Expediția Naturii</td><td data-l="Disciplina">Științe ale naturii, clasa a III-a</td><td data-l="Fișier"><a href="codequest/biologie.html"><code>codequest/biologie.html</code></a></td></tr>
+          <tr><td data-l="Joc">💬 English Adventure</td><td data-l="Disciplina">Limba engleză, clasa a III-a</td><td data-l="Fișier"><a href="codequest/engleza.html"><code>codequest/engleza.html</code></a></td></tr>
+          <tr><td data-l="Joc">🎴 Cartonașele magice</td><td data-l="Disciplina">Matematică, cele patru operații</td><td data-l="Fișier"><a href="codequest/matematica3.html"><code>codequest/matematica3.html</code></a></td></tr>
+          <tr><td data-l="Joc">🛡️ Misiunea Cyber</td><td data-l="Disciplina">Informatică, clasele V–VIII</td><td data-l="Fișier"><a href="codequest/informatica_cyber.html"><code>codequest/informatica_cyber.html</code></a></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card">
       <h2>Cum e construit proiectul</h2>
       <p>Toate lumile folosesc același motor de joc. Elevii scriu doar date (misiuni) în fișierul lumii lor și câte un tip nou de exercițiu în <code>js/tipuri/</code>. Așa fiecare lucrează în fișierele lui, fără să strice munca celorlalți.</p>
       <pre>eduquest-primar/
@@ -71,6 +86,7 @@ pre { font-size: 13.5px; }
 ├── js/tipuri/            tipurile noi de exerciții, câte un fișier
 │   └── litera-lipsa.js   modelul după care le scrieți pe ale voastre
 ├── discipline/           câte un fișier pentru fiecare lume
+├── codequest/            jocurile CodeQuest, câte un fișier
 └── fise/                 fișele de lucru</pre>
     </section>
 

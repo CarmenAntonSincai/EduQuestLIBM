@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misiunea Cyber cu Agentul Scut – Siguranța online și AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<!--
+  ============================================================================
+  CodeQuest: „Misiunea Cyber cu Agentul Scut – Siguranța online și inteligența artificială”
+  Disciplina: Informatică și TIC – gimnaziu (clasele V–VIII)
+  Teme: parole puternice, autentificarea în doi pași, phishing, malware,
+        termeni de securitate, AI ca sursă de informații, limitele AI,
+        prompt și „halucinații”, deepfake și date personale.
+
+  Construit pe același motor și design ca „Expediția Naturii cu Domnul Gabi”.
+  Fișier autonom: HTML5 + CSS3 + JavaScript vanilla, funcționează offline.
+
+  CUM SE MODIFICĂ:
+   - Toate provocările sunt în lista CHALLENGES (secțiunea 2 din script).
+   - Punctajele se schimbă în câmpul „points” al fiecărei provocări (suma = 100).
+   - Culorile se schimbă în variabilele CSS din :root.
+   - Agentul Scut este desenat în SVG (blocul <defs> de la începutul <body>).
+   - La final se emite evenimentul „codequest:complete” (document) și un mesaj
+     postMessage către fereastra părinte (iframe).
+  ============================================================================
+-->
+<style>
+/* ===================== 1. VARIABILE ȘI BAZĂ ===================== */
+:root{
+  --turq:#12b5b0; --turq-d:#0a7f86; --turq-l:#d9f6f4;
+  --yellow:#ffd23f; --yellow-l:#fff5cc;
+  --orange:#ff8c42; --orange-d:#d9600f; --orange-l:#ffe6d2;
+  --purple:#7b5cd6; --purple-d:#5a3fb0; --purple-l:#ece6ff;
+  --ink:#1f2a44; --muted:#52607a;
+  --ok:#1e9e5a; --ok-l:#dff6e8; --bad:#d9482b; --bad-l:#ffe5df;
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; color:var(--ink); font-size:18px; line-height:1.45;
+  font-family:'Nunito','Trebuchet MS','Segoe UI','Comic Sans MS',system-ui,-apple-system,sans-serif;
+  background:
+    linear-gradient(rgba(18,181,176,.13) 1px,transparent 1px) 0 0/28px 28px fixed,
+    linear-gradient(90deg,rgba(18,181,176,.13) 1px,transparent 1px) 0 0/28px 28px fixed,
+    linear-gradient(160deg,#e6faf8 0%,#eef0ff 55%,#efe9ff 100%) fixed; /* fundal de caiet cu pătrățele */
+}
+[hidden]{display:none!important}
+#app{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:14px 14px 60px}
+h1,h2,h3{margin:0}
+button,input,select{font-family:inherit}
+:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
+
+/* Simboluri de natură care plutesc în fundal */
+.floaters{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.floaters span{position:absolute;opacity:.16;animation:float ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-28px) rotate(12deg)}}
+
+/* ===================== 2. BUTOANE ===================== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-weight:800;font-size:1.1rem;border:0;border-radius:999px;padding:12px 26px;min-height:52px;
+  cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .08s,box-shadow .08s,opacity .2s;
+}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--turq-d);color:#fff}
+.btn-next{background:var(--purple);color:#fff}
+.btn-yellow{background:var(--yellow);color:#4a3500}
+.btn-ghost{background:#fff;color:var(--purple-d);border:3px solid var(--purple);box-shadow:none}
+.btn.big{font-size:1.3rem;padding:16px 34px}
+
+/* ===================== 3. ECRAN DE START ===================== */
+.panel{background:#fff;border-radius:var(--radius);box-shadow:0 10px 30px rgba(60,40,120,.14);overflow:hidden}
+.hero-top{
+  display:flex;align-items:center;gap:16px;padding:20px 20px 0;color:#fff;
+  background:linear-gradient(120deg,var(--turq-d) 0%,var(--purple) 100%);
+}
+.mascot{width:128px;height:154px;flex:none;align-self:flex-end;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.hero-title{padding-bottom:20px}
+.kicker{margin:0 0 6px;font-size:.85rem;font-weight:800;letter-spacing:.3px;opacity:.95}
+.hero h1{font-size:1.85rem;line-height:1.15}
+.hero h1 span{display:block;color:var(--yellow);font-size:1.2rem;margin-top:4px}
+.hero-body{padding:18px 20px 24px}
+.lead{margin:0 0 12px;font-size:1.1rem}
+.howto{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
+.howto li{display:flex;gap:10px;align-items:flex-start;background:var(--turq-l);border-radius:14px;padding:8px 12px;font-weight:700}
+.name-box label{display:block;font-weight:800;margin-bottom:6px}
+.name-box input{
+  width:100%;max-width:340px;font-size:1.15rem;font-weight:700;padding:12px 14px;border:3px solid #b9c3d9;border-radius:14px;color:var(--ink)
+}
+.name-box input:focus{border-color:var(--purple);outline:none;box-shadow:0 0 0 4px var(--purple-l)}
+.start-actions{margin:18px 0 6px}
+.tiers{margin-top:18px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.tier{background:var(--yellow-l);border-radius:14px;padding:8px 10px;font-size:.9rem;font-weight:700}
+.tier b{display:block}
+
+/* ===================== 4. BARA DE PROGRES (HUD) ===================== */
+.hud{
+  position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);
+  border-radius:0 0 var(--radius) var(--radius);padding:10px 16px 12px;box-shadow:0 6px 18px rgba(60,40,120,.15);
+}
+.hud-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:900}
+.hud-stats{display:flex;gap:10px}
+.hud-stats span{background:var(--yellow-l);color:#6b4a00;border-radius:999px;padding:3px 12px;font-size:.95rem}
+.bar{height:18px;border-radius:999px;background:#e4e9f3;margin:8px 0 4px;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--turq),var(--yellow),var(--orange));transition:width .5s ease}
+.hud-step{font-size:.9rem;font-weight:800;color:var(--muted)}
+
+/* ===================== 5. CARDURI DE EXERCIȚII ===================== */
+.card{
+  --c:var(--turq);
+  background:#fff;border-radius:var(--radius);padding:18px 18px 22px;margin-top:16px;
+  box-shadow:0 10px 30px rgba(60,40,120,.13);border-top:10px solid var(--c);animation:pop .35s ease;
+}
+.card[data-c="1"]{--c:var(--yellow)}
+.card[data-c="2"]{--c:var(--orange)}
+.card[data-c="3"]{--c:var(--purple)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{background:var(--purple-l);color:var(--purple-d);font-weight:900;border-radius:999px;padding:4px 14px;font-size:.9rem}
+.pts-chip{background:var(--yellow-l);color:#6b4a00;font-weight:900;border-radius:999px;padding:4px 14px;font-size:.9rem}
+.theme{margin:12px 0 4px;font-weight:900;color:var(--turq-d);font-size:1.05rem}
+.story{background:var(--turq-l);border-radius:16px;padding:10px 14px;margin:8px 0;font-weight:600}
+.q{font-size:1.25rem;font-weight:900;margin:12px 0 14px;outline:none}
+.statement{
+  font-size:1.3rem;font-weight:900;text-align:center;background:var(--yellow-l);
+  border:3px dashed var(--orange);border-radius:18px;padding:16px;margin:10px 0 14px
+}
+.clues{margin:6px 0 12px;padding:10px 14px 10px 30px;background:var(--orange-l);border-radius:14px;font-weight:700}
+.clues li{margin:4px 0}
+.zone-label{margin:12px 0 4px;font-weight:800;color:var(--muted)}
+
+/* Variante de răspuns (alegere multiplă, Adevărat/Fals, situații) */
+.options{display:grid;gap:10px}
+.options.tf{grid-template-columns:1fr 1fr}
+.opt{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-weight:800;font-size:1.1rem;
+  padding:12px 14px;border-radius:16px;border:3px solid #d5dbe8;background:#fff;cursor:pointer;min-height:56px;color:var(--ink)
+}
+.options.tf .opt{justify-content:center;text-align:center}
+.opt:hover:not(:disabled){border-color:var(--purple)}
+.opt.selected{border-color:var(--purple);background:var(--purple-l)}
+.opt.right{border-color:var(--ok);background:var(--ok-l)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-l)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt-key{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:#4a3500;font-weight:900}
+.group{margin:14px 0;padding:12px;border-radius:16px;background:#f5f9fc}
+.gq{font-weight:900;margin-bottom:8px}
+
+/* Completare (propoziții cu cuvânt de ales) */
+.cloze{font-size:1.2rem;font-weight:800;margin:14px 0;line-height:2.2}
+.cloze-select{
+  font-size:1.1rem;font-weight:800;padding:6px 10px;border:3px solid #b9c3d9;border-radius:12px;
+  background:#fff;color:var(--ink);min-height:46px;margin:0 4px;max-width:100%
+}
+.cloze-select.right,.match-select.right{border-color:var(--ok);background:var(--ok-l)}
+.cloze-select.wrong,.match-select.wrong{border-color:var(--bad);background:var(--bad-l)}
+
+/* Asociere */
+.match-row{display:grid;grid-template-columns:minmax(6.5em,auto) 1.4em 1fr;gap:8px;align-items:center;margin:10px 0}
+.match-left{font-size:1.15rem;font-weight:900;background:var(--yellow-l);border-radius:12px;padding:8px 12px;text-align:center}
+.match-arrow{text-align:center;font-weight:900;color:var(--purple-d)}
+.match-select{
+  width:100%;font-size:1.05rem;font-weight:800;padding:10px;border:3px solid #b9c3d9;border-radius:14px;
+  background:#fff;color:var(--ink);min-height:50px
+}
+
+/* Ordonare */
+.pool,.order-zone{display:grid;gap:8px}
+.order-zone{list-style:none;margin:0;padding:10px;border:3px dashed #b9c3d9;border-radius:16px;min-height:64px}
+.step-btn{
+  display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font-weight:700;font-size:1.05rem;
+  padding:10px 12px;border-radius:14px;border:3px solid #d5dbe8;background:#fff;cursor:pointer;color:var(--ink)
+}
+.step-btn.placed{border-color:var(--turq);background:var(--turq-l)}
+.step-btn.right{border-color:var(--ok);background:var(--ok-l)}
+.step-btn.wrong{border-color:var(--bad);background:var(--bad-l)}
+.step-btn:disabled{cursor:default;color:var(--ink)}
+.step-btn .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.95rem}
+
+/* Găsește greșeala */
+.calc{display:grid;gap:8px}
+.calc-line{
+  display:flex;gap:12px;align-items:center;width:100%;text-align:left;font-size:1.08rem;font-weight:800;
+  padding:10px 12px;border-radius:14px;border:3px solid #d5dbe8;background:#fff;cursor:pointer;color:var(--ink)
+}
+.calc-line .ln{flex:none;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:900}
+.calc-line.selected{border-color:var(--purple);background:var(--purple-l)}
+.calc-line.wrong{border-color:var(--bad);background:var(--bad-l)}
+.calc-line:disabled{cursor:default;color:var(--ink)}
+
+/* Indiciu */
+.hint-btn{margin-top:14px;background:var(--orange-l);color:#7a3a00;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:1rem;cursor:pointer}
+.hint-box{margin-top:8px;background:var(--orange-l);border-radius:14px;padding:10px 14px;font-weight:700}
+
+/* Acțiuni și feedback */
+.actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.feedback{margin-top:18px;border-radius:18px;padding:14px 16px;border:3px solid}
+.feedback.ok{background:var(--ok-l);border-color:var(--ok)}
+.feedback.partial{background:var(--yellow-l);border-color:#e0a800}
+.feedback.bad{background:var(--bad-l);border-color:var(--bad)}
+.fb-title{font-size:1.2rem;font-weight:900}
+.fb-points{font-weight:900;margin:2px 0 8px}
+.coach{display:flex;gap:10px;align-items:center;margin:6px 0 10px;font-weight:800}
+.avatar svg{display:block;width:60px;height:60px;border-radius:50%;background:#fff;border:3px solid var(--turq);flex:none}
+.fb-line{display:flex;gap:8px;margin:6px 0;font-weight:600}
+.fb-line .ic{flex:none}
+.fact{margin-top:10px;background:var(--turq-l);border-radius:14px;padding:8px 12px;font-weight:600}
+.unlock{margin-top:10px;background:var(--purple-l);border-radius:14px;padding:8px 12px;font-weight:800;color:var(--purple-d)}
+
+/* ===================== 6. ECRAN FINAL ===================== */
+.end-head{display:flex;align-items:flex-end;gap:14px;padding:18px 18px 0;background:linear-gradient(120deg,var(--turq-d),var(--purple));color:#fff}
+.end-head .mascot{width:100px;height:120px}
+.end-head .txt{padding-bottom:16px}
+.end-head h2{font-size:1.5rem}
+.end-body{padding:18px 18px 26px}
+.score-big{text-align:center;font-size:3.4rem;font-weight:900;color:var(--purple-d);line-height:1}
+.score-big small{font-size:1.2rem;color:var(--muted)}
+.stars-row{text-align:center;font-size:2.2rem;margin:8px 0}
+.badge-card{margin:14px 0;text-align:center;background:var(--yellow-l);border:4px solid var(--yellow);border-radius:22px;padding:14px}
+.badge-card .big-ic{font-size:3.4rem;line-height:1}
+.badge-card h3{font-size:1.4rem;margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.chip{background:var(--purple-l);color:var(--purple-d);border-radius:999px;padding:5px 14px;font-weight:800;font-size:.95rem}
+.chip.off{background:#eef0f5;color:#8b94a8}
+.section-title{margin:20px 0 6px;font-size:1.15rem;font-weight:900;color:var(--turq-d)}
+.review{background:var(--orange-l);border-radius:14px;padding:10px 14px;font-weight:700}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:7px 8px;border-bottom:2px solid #e8ebf3;text-align:left;vertical-align:top}
+th{background:var(--turq-l);font-weight:900}
+td.c,th.c{text-align:center;white-space:nowrap}
+details{margin-top:16px;background:#f6f8fc;border-radius:14px;padding:10px 14px}
+summary{cursor:pointer;font-weight:900;color:var(--purple-d)}
+.end-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+
+/* Confetti */
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti span{position:absolute;top:-40px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+/* ===================== 7. RESPONSIVE / ACCESIBILITATE / PRINT ===================== */
+@media (max-width:520px){
+  body{font-size:17px}
+  .hero h1{font-size:1.45rem}
+  .hero h1 span{font-size:1.02rem}
+  .mascot{width:92px;height:110px}
+  .options.tf{grid-template-columns:1fr}
+  .match-row{grid-template-columns:1fr 1.2em 1.4fr;gap:6px}
+  .score-big{font-size:2.8rem}
+  .end-head .mascot{width:76px;height:92px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  .eq-acasa,.floaters,.hud,.btn,.end-actions{display:none!important}
+  body{background:#fff}
+  .panel{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<!-- Buton de întoarcere la pagina principală EduQuest Primar -->
+<a href="../index.html" class="eq-acasa" style="position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:12px;z-index:60;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#5a3fb0;border:3px solid #7b5cd6;border-radius:999px;padding:8px 16px;font:800 15px Nunito,'Trebuchet MS',sans-serif;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.12)" aria-label="Înapoi la EduQuest Primar">🏠 EduQuest</a>
+
+<!-- =====================================================================
+     AGENTUL SCUT – personaj original desenat în SVG: un scut cu mască de agent
+     și un lacăt pe piept. Este definit o singură dată și refolosit prin <use>.
+     ===================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="scut-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12b5b0"/><stop offset="1" stop-color="#7b5cd6"/>
+    </linearGradient>
+    <!-- capul (partea de sus a scutului, cu masca și ochii) -->
+    <g id="scut-head-g">
+      <path d="M100 22 L168 46 V112 H32 V46 Z" fill="url(#scut-grad)"/>
+      <path d="M100 22 L168 46 V112 M32 112 V46 Z" fill="none" stroke="#0a5f66" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M100 22 L168 46 M100 22 L32 46" stroke="#0a5f66" stroke-width="6" stroke-linecap="round"/>
+      <!-- antena de comunicații -->
+      <line x1="100" y1="22" x2="100" y2="6" stroke="#0a5f66" stroke-width="4"/>
+      <circle cx="100" cy="6" r="6" fill="#ffd23f" stroke="#0a5f66" stroke-width="2"/>
+      <!-- masca de agent -->
+      <rect x="48" y="58" width="104" height="36" rx="18" fill="#1f2a44"/>
+      <ellipse cx="78" cy="76" rx="15" ry="12" fill="#fff"/>
+      <ellipse cx="122" cy="76" rx="15" ry="12" fill="#fff"/>
+      <circle cx="80" cy="78" r="6" fill="#1f2a44"/>
+      <circle cx="124" cy="78" r="6" fill="#1f2a44"/>
+      <circle cx="82" cy="75" r="2" fill="#fff"/>
+      <circle cx="126" cy="75" r="2" fill="#fff"/>
+      <!-- zâmbet -->
+      <path d="M84 100 Q100 112 116 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    </g>
+
+    <!-- doar capul (pentru mesajele de feedback) -->
+    <symbol id="scut-head" viewBox="26 0 148 118">
+      <use href="#scut-head-g"/>
+    </symbol>
+
+    <!-- Agentul Scut întreg -->
+    <symbol id="scut-full" viewBox="0 0 200 240">
+      <!-- picioare -->
+      <rect x="72" y="196" width="20" height="40" rx="9" fill="#2f3e5c"/>
+      <rect x="108" y="196" width="20" height="40" rx="9" fill="#2f3e5c"/>
+      <!-- brațe -->
+      <ellipse cx="26" cy="138" rx="13" ry="28" fill="#0a7f86" transform="rotate(18 26 138)"/>
+      <ellipse cx="174" cy="132" rx="13" ry="28" fill="#0a7f86" transform="rotate(-30 174 132)"/>
+      <circle cx="184" cy="108" r="11" fill="#0a7f86"/>
+      <!-- corpul scutului -->
+      <path d="M100 22 L168 46 V116 Q168 186 100 214 Q32 186 32 116 V46 Z" fill="url(#scut-grad)" stroke="#0a5f66" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M100 40 L152 58 V116 Q152 174 100 198 Q48 174 48 116 V58 Z" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/>
+      <!-- lacătul de pe piept -->
+      <path d="M88 150 V140 a12 12 0 0 1 24 0 V150" fill="none" stroke="#ffd23f" stroke-width="7" stroke-linecap="round"/>
+      <rect x="80" y="148" width="40" height="32" rx="8" fill="#ffd23f" stroke="#d9a400" stroke-width="3"/>
+      <circle cx="100" cy="161" r="4.5" fill="#1f2a44"/>
+      <rect x="98" y="163" width="4" height="9" rx="2" fill="#1f2a44"/>
+      <!-- capul -->
+      <use href="#scut-head-g"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="floaters" id="floaters" aria-hidden="true"></div>
+
+<main id="app">
+
+  <!-- ===================== ECRAN DE START ===================== -->
+  <section id="screen-start" class="panel hero" aria-labelledby="quest-title">
+    <div class="hero-top">
+      <svg class="mascot" role="img" aria-label="Agentul Scut, ghidul misiunii"><use href="#scut-full"/></svg>
+      <div class="hero-title">
+        <p class="kicker">CodeQuest • Informatică și TIC • Gimnaziu (clasele V–VIII)</p>
+        <h1 id="quest-title">Misiunea Cyber cu Agentul Scut <span>– Siguranța online și inteligența artificială</span></h1>
+      </div>
+    </div>
+    <div class="hero-body">
+      <p class="lead">Salut, recrutule! Eu sunt <strong>Agentul Scut</strong> și apăr lumea digitală. Azi te antrenez să-ți protejezi <strong>parolele și conturile</strong>, să recunoști <strong>phishing-ul</strong> și <strong>malware-ul</strong> și să folosești <strong>inteligența artificială</strong> cu cap. Te așteaptă <strong>12 provocări</strong>!</p>
+      <ul class="howto">
+        <li><span aria-hidden="true">🔍</span> Citește cu atenție: capcanele online se ascund în detalii.</li>
+        <li><span aria-hidden="true">✔️</span> Apasă „Verifică” ca să afli dacă ai nimerit.</li>
+        <li><span aria-hidden="true">⭐</span> Primești puncte (în total 100), stele și insigne.</li>
+        <li><span aria-hidden="true">💡</span> Dacă greșești, citești explicația și mergi mai departe.</li>
+      </ul>
+      <div class="name-box">
+        <label for="player-name">Alege-ți un nume de agent (nu folosi numele tău real!)</label>
+        <input id="player-name" type="text" maxlength="20" autocomplete="off" placeholder="de exemplu, Agent Fulger">
+      </div>
+      <div class="start-actions">
+        <button id="btn-start" class="btn btn-primary big" type="button">🛡️ Începe misiunea!</button>
+      </div>
+      <div class="tiers" id="tiers" aria-label="Insignele pe care le poți câștiga"></div>
+    </div>
+  </section>
+
+  <!-- ===================== ECRAN DE JOC ===================== -->
+  <section id="screen-quest" hidden>
+    <div class="hud" id="hud">
+      <div class="hud-row">
+        <span>🛡️ Misiunea Cyber</span>
+        <span class="hud-stats"><span id="hud-points">🪙 0 puncte</span><span id="hud-stars">⭐ 0</span></span>
+      </div>
+      <div class="bar" id="bar" role="progressbar" aria-label="Progresul misiunii" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
+        <div class="bar-fill" id="bar-fill"></div>
+      </div>
+      <div class="hud-step" id="hud-step">Provocarea 1</div>
+    </div>
+    <div id="card-host"></div>
+  </section>
+
+  <!-- ===================== ECRAN FINAL ===================== -->
+  <section id="screen-end" class="panel" hidden aria-live="polite">
+    <div id="end-host"></div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+'use strict';
+
+/* =====================================================================
+   1. CONFIGURARE
+   ===================================================================== */
+const CONFIG = {
+  questId: 'misiunea-cyber-scut-gimnaziu',
+  title: 'Misiunea Cyber cu Agentul Scut – Siguranța online și inteligența artificială',
+  maxScore: 100,
+  // Insignele finale, în ordine descrescătoare după scorul minim
+  badges: [
+    {min: 90, icon: '🛡️', name: 'Agent Cyber de Aur',   text: 'Excelent! Știi să-ți protejezi conturile și să folosești AI-ul cu cap. Agentul Scut îți dă mâna!'},
+    {min: 75, icon: '🥈', name: 'Agent Cyber de Argint', text: 'Rezultat foarte bun! Încă puțin și ajungi agent de aur.'},
+    {min: 50, icon: '🥉', name: 'Agent Cyber de Bronz',  text: 'Ai prins regulile de bază. Recitește explicațiile și reia misiunea.'},
+    {min: 0,  icon: '🔰', name: 'Agent în pregătire',    text: 'Orice agent începe cu antrenamentul! Citește explicațiile și încearcă din nou.'}
+  ]
+};
+
+const TYPE_LABEL = {
+  mc: 'Alegere multiplă', tf: 'Adevărat sau Fals', fill: 'Completează propoziția',
+  match: 'Asociază', order: 'Ordonează pașii', error: 'Găsește greșeala',
+  situatie: 'Situație din viața reală', logic: 'Provocare logică'
+};
+
+// Mesajele de încurajare ale Agentului Scut
+const MESSAGES = {
+  full: ['Bravo, agent! Misiune îndeplinită!', 'Excelent! Niciun hacker nu trece de tine!', 'Super! Încă o stea în dosarul tău de agent!', 'Perfect! Gândești ca un expert în securitate!'],
+  part: ['Aproape! Citește explicația și vei închide breșa.', 'O parte bună! Mai ai puțin până la perfect.', 'Bun început, agent! Vezi ce a scăpat.'],
+  none: ['Nicio problemă! Și agenții se antrenează.', 'Citește explicația: data viitoare nu te mai păcălește nimeni!', 'Chiar și cei mai buni experți au învățat din greșeli. Mergem mai departe!']
+};
+
+/* =====================================================================
+   2. PROVOCĂRILE (12 provocări, total 100 de puncte)
+   Tipuri: mc, tf, fill, match, order, error, situatie, logic
+   Punctaj: 8+6+8+10+8+6+8+10+10+6+12+8 = 100
+   ===================================================================== */
+const CHALLENGES = [
+
+  /* 1 – Alegere multiplă (8 p) */
+  { id: 1, type: 'mc', points: 8, topic: 'Parole puternice',
+    theme: '🔑 Seiful parolelor',
+    story: 'Agentul Scut îți arată patru parole găsite pe biletele lipite de monitoare.',
+    question: 'Care dintre aceste parole este cea mai greu de spart?',
+    options: [
+      {t: 'parola123', why: 'Este printre cele mai folosite parole din lume: un program o ghicește într-o clipă.'},
+      {t: 'Andrei2012', why: 'Un nume și un an de naștere se ghicesc ușor din profilul tău de pe rețelele sociale.'},
+      {t: 'Lună-Tren-Cireașă-7!'},
+      {t: 'qwerty', why: 'Sunt primele litere de pe tastatură, o combinație pe care atacatorii o încearcă mereu.'}
+    ],
+    correct: 2,
+    explain: 'O parolă-frază, din mai multe cuvinte fără legătură, plus o cifră și un simbol, este lungă și greu de ghicit, dar ușor de ținut minte.',
+    fact: 'Lungimea contează cel mai mult: fiecare caracter în plus înmulțește numărul de încercări de care are nevoie un atacator.' },
+
+  /* 2 – Adevărat / Fals (6 p) */
+  { id: 2, type: 'tf', points: 6, topic: 'Autentificarea în doi pași',
+    theme: '📱 Dubla încuietoare',
+    story: 'Agentul Scut și-a pus pe cont o „a doua încuietoare”: un cod primit pe telefon.',
+    question: 'Este afirmația adevărată sau falsă?',
+    statement: 'Autentificarea în doi pași (2FA) îți protejează contul chiar dacă cineva îți află parola.',
+    options: [
+      {t: '✅ Adevărat'},
+      {t: '❌ Fals', why: 'Este adevărat: fără codul de pe telefonul tău, atacatorul nu poate intra, chiar dacă știe parola.'}
+    ],
+    correct: 0,
+    explain: 'Adevărat. Cu 2FA ai nevoie de ceva ce știi (parola) și de ceva ce ai (telefonul). Parola singură nu mai ajunge.',
+    fact: 'Un cod 2FA nu se spune nimănui. Cine îți cere codul primit prin SMS vrea, de fapt, să-ți fure contul.' },
+
+  /* 3 – Completare (8 p: 4 + 4) */
+  { id: 3, type: 'fill', points: 8, topic: 'Amenințări online',
+    theme: '🎣 Undița hackerului',
+    story: 'În dosarul Agentului Scut lipsesc două cuvinte importante.',
+    question: 'Alege cuvântul potrivit pentru fiecare loc gol:',
+    sentences: [
+      {before: 'Un mesaj fals, care te păcălește să-ți dai parola sau datele personale, se numește', after: '.',
+       options: ['phishing', 'firewall', 'backup', 'update'], answer: 0,
+       explain: 'Phishing vine de la „fishing” (pescuit): atacatorul „aruncă undița” și așteaptă să muște cineva.'},
+      {before: 'Programele rău intenționate, care pot fura sau strica date, se numesc', after: '.',
+       options: ['hardware', 'malware', 'browsere', 'pixeli'], answer: 1,
+       explain: 'Malware înseamnă „software rău intenționat”: viruși, troieni, programe care spionează.'}
+    ],
+    fact: 'Un antivirus actualizat și instalarea aplicațiilor doar din magazinele oficiale te feresc de cele mai multe programe malware.' },
+
+  /* 4 – Asociere (10 p: 5 perechi × 2) */
+  { id: 4, type: 'match', points: 10, topic: 'Termeni de securitate',
+    theme: '📖 Dicționarul agentului',
+    story: 'Agentul Scut și-a amestecat fișele cu termenii de securitate.',
+    question: 'Potrivește fiecare termen cu explicația lui:',
+    pairs: [
+      {left: 'Firewall', right: 'filtrează ce intră și ce iese din rețea', explain: 'Firewall-ul este un „paznic” care blochează conexiunile periculoase.'},
+      {left: 'Backup',   right: 'copie de siguranță a fișierelor', explain: 'Cu un backup îți poți recupera fișierele dacă se strică dispozitivul sau dacă te atacă un virus.'},
+      {left: 'Criptare', right: 'transformarea datelor ca să nu poată fi citite de alții', explain: 'Datele criptate pot fi citite doar de cine are cheia.'},
+      {left: 'Actualizare', right: 'versiune nouă care repară breșele de securitate', explain: 'Actualizările închid „găurile” prin care pot intra atacatorii.'},
+      {left: 'Antivirus', right: 'program care caută și elimină malware', explain: 'Antivirusul verifică fișierele și oprește programele rău intenționate.'}
+    ],
+    fact: 'Lacătul din bara browserului (https) arată că datele trimise către site sunt criptate.' },
+
+  /* 5 – Alegere multiplă (8 p) */
+  { id: 5, type: 'mc', points: 8, topic: 'AI ca sursă de informații',
+    theme: '🤖 Laboratorul AI',
+    story: 'Pentru un proiect la istorie, un chatbot AI îi dă lui Matei o dată importantă și un citat celebru.',
+    question: 'Ce ar trebui să facă Matei înainte să le pună în proiect?',
+    options: [
+      {t: 'Le copiază direct, AI-ul știe tot.', why: 'AI-ul poate greși sau poate inventa informații care par adevărate.'},
+      {t: 'Le verifică în manual sau pe site-uri de încredere.'},
+      {t: 'Întreabă același chatbot dacă e sigur.', why: 'Chatbotul poate confirma, cu aceeași siguranță, o informație greșită.'},
+      {t: 'Schimbă câteva cuvinte ca să nu se vadă.', why: 'Asta nu face informația mai corectă și nu e cinstit față de profesor.'}
+    ],
+    correct: 1,
+    explain: 'Informațiile primite de la AI se verifică în surse de încredere: manualul, enciclopedii, site-uri oficiale. Și e corect să spui că ai folosit AI.',
+    fact: 'Modelele AI generează textul cel mai probabil, nu verifică singure dacă este adevărat.' },
+
+  /* 6 – Adevărat / Fals (6 p) */
+  { id: 6, type: 'tf', points: 6, topic: 'Limitele AI',
+    theme: '🧠 Mintea mașinii',
+    story: 'Un coleg spune cu toată convingerea: „AI-ul a citit tot internetul, deci are mereu dreptate!”',
+    question: 'Este afirmația adevărată sau falsă?',
+    statement: 'Un instrument AI nu poate greși niciodată, pentru că a învățat din foarte multe texte.',
+    options: [
+      {t: '✅ Adevărat', why: 'Este fals: AI-ul poate greși, poate avea informații vechi și poate prelua greșelile din textele din care a învățat.'},
+      {t: '❌ Fals'}
+    ],
+    correct: 1,
+    explain: 'Fals. AI-ul poate greși, poate avea informații depășite și poate „inventa” răspunsuri care sună convingător.',
+    fact: 'Dacă datele din care a învățat un AI au greșeli sau prejudecăți, și răspunsurile lui le pot avea.' },
+
+  /* 7 – Completare (8 p: 4 + 4) */
+  { id: 7, type: 'fill', points: 8, topic: 'Cum funcționează AI',
+    theme: '⚙️ Atelierul AI',
+    story: 'Agentul Scut îți explică pe scurt cum învață un AI.',
+    question: 'Alege cuvântul potrivit pentru fiecare loc gol:',
+    sentences: [
+      {before: 'Instrucțiunea sau întrebarea pe care o scrii unui chatbot AI se numește', after: '.',
+       options: ['prompt', 'parolă', 'pixel', 'server'], answer: 0,
+       explain: 'Promptul este cererea ta către AI. Cu cât e mai clar, cu atât răspunsul e mai util.'},
+      {before: 'Când un AI inventează o informație falsă, dar care pare adevărată, spunem că', after: '.',
+       options: ['se actualizează', 'halucinează', 'se criptează', 'se resetează'], answer: 1,
+       explain: '„Halucinație” este numele dat răspunsurilor inventate de AI, spuse cu siguranță.'}
+    ],
+    fact: 'Nu scrie în prompt date personale (adresa, telefonul, parole): textele introduse pot fi păstrate de serviciul AI.' },
+
+  /* 8 – Asociere (10 p: 5 perechi × 2) */
+  { id: 8, type: 'match', points: 10, topic: 'AI și siguranța online',
+    theme: '🎭 Măștile digitale',
+    story: 'Pe internet nu tot ce vezi este real. Agentul Scut te învață să recunoști câteva lucruri.',
+    question: 'Potrivește fiecare termen cu descrierea lui:',
+    pairs: [
+      {left: 'Deepfake', right: 'video sau imagine falsă, creată cu AI', explain: 'Un deepfake poate pune pe cineva să „spună” lucruri pe care nu le-a spus niciodată.'},
+      {left: 'Chatbot', right: 'program care poartă o conversație', explain: 'Un chatbot răspunde la mesaje, dar nu este o persoană.'},
+      {left: 'Date personale', right: 'nume, adresă, telefon, școală', explain: 'Datele personale te identifică; nu le publica și nu le trimite străinilor.'},
+      {left: 'Știre falsă', right: 'informație inventată prezentată ca adevărată', explain: 'Știrile false se răspândesc repede; verifică sursa înainte să le distribui.'},
+      {left: 'Cookie', right: 'fișier mic prin care un site te recunoaște', explain: 'Cookie-urile țin minte, de exemplu, ce ai pus în coș sau că ești conectat.'}
+    ],
+    fact: 'Un deepfake se trădează uneori prin clipit ciudat, mișcări nefirești ale buzelor sau umbre care nu se potrivesc.' },
+
+  /* 9 – Ordonarea pașilor (10 p: 5 pași × 2) */
+  { id: 9, type: 'order', points: 10, topic: 'Cum funcționează un atac de phishing',
+    theme: '🕵️ Anatomia unui atac',
+    story: 'Agentul Scut a reconstituit un atac de phishing, dar pașii s-au amestecat.',
+    question: 'Pune pașii atacului în ordinea în care se petrec.',
+    steps: [
+      {t: 'Atacatorul trimite un mesaj care pare să vină de la o firmă cunoscută.', short: 'Mesajul fals'},
+      {t: 'Mesajul cere ceva urgent: „Contul tău va fi blocat azi!”', short: 'Presiunea timpului'},
+      {t: 'Victima dă clic pe linkul din mesaj.', short: 'Clic pe link'},
+      {t: 'O pagină falsă, care arată ca cea adevărată, cere parola.', short: 'Pagina falsă'},
+      {t: 'Atacatorul intră în cont cu parola furată.', short: 'Contul furat'}
+    ],
+    explain: 'Ordinea: mesaj fals → presiune („urgent!”) → clic pe link → pagină falsă → contul furat. Poți opri atacul la oricare pas, de exemplu dacă nu dai clic pe link.',
+    fact: 'Verifică adresa din bara browserului: paginile false au adesea nume aproape identice, cu o literă schimbată.' },
+
+  /* 10 – Găsește greșeala (6 p: 3 + 3) */
+  { id: 10, type: 'error', points: 6, topic: 'Reguli de siguranță',
+    theme: '📋 Regulamentul agentului',
+    story: 'Cineva a strecurat o regulă greșită în regulamentul Agentului Scut.',
+    question: 'Găsește regula greșită și alege corectarea ei.',
+    lines: [
+      'Îmi actualizez aplicațiile și sistemul de operare.',
+      'Folosesc aceeași parolă peste tot, ca să n-o uit.',
+      'Nu dau clic pe linkuri primite de la necunoscuți.',
+      'Îmi blochez telefonul cu un cod sau cu amprenta.'
+    ],
+    lineWhy: [
+      'Regula 1 este corectă: actualizările repară breșele de securitate.',
+      '',
+      'Regula 3 este corectă: linkurile necunoscute pot duce la pagini false sau la malware.',
+      'Regula 4 este corectă: un telefon blocat îți protejează conturile dacă îl pierzi.'
+    ],
+    wrongIndex: 1,
+    fixes: [
+      {t: 'Folosesc parole diferite pentru fiecare cont și le țin într-un manager de parole.'},
+      {t: 'Folosesc aceeași parolă, dar adaug un 1 la final.', why: 'Atacatorii încearcă exact astfel de variante ale aceleiași parole.'},
+      {t: 'Îmi scriu parola în descrierea profilului.', why: 'Așa ar putea-o vedea oricine.'}
+    ],
+    fixCorrect: 0,
+    explainLine: 'Greșeala este regula 2: dacă o parolă folosită peste tot este furată, atacatorul intră în toate conturile tale.',
+    fact: 'Un manager de parole ține minte toate parolele în locul tău; tu reții una singură, foarte puternică.' },
+
+  /* 11 – Situație din viața reală (12 p: 3 × 4) */
+  { id: 11, type: 'situatie', points: 12, topic: 'Recunoașterea unei încercări de phishing',
+    theme: '💬 Mesajul misterios',
+    story: 'Ioana primește pe o aplicație de mesagerie un mesaj de la contul verișorului ei: „Ai câștigat un telefon nou! Intră pe linkul ăsta și scrie-ți parola contului ca să-l primești. Ai doar 10 minute!”',
+    question: 'Ajut-o pe Ioana să reacționeze ca un agent cyber.',
+    groups: [
+      {q: 'a) Ce arată că mesajul este, probabil, o capcană?', correct: 2, options: [
+        {t: 'Vine de la contul unei rude.', why: 'Contul verișorului poate fi chiar el spart; asta nu face mesajul sigur.'},
+        {t: 'Are un link.', why: 'Multe mesaje bune au linkuri; semnalele de alarmă sunt altele.'},
+        {t: 'Cere parola, promite un premiu și grăbește.'}
+      ]},
+      {q: 'b) Ce este bine să facă Ioana acum?', correct: 0, options: [
+        {t: 'Nu intră pe link și îl întreabă pe verișor pe altă cale, de exemplu la telefon.'},
+        {t: 'Intră pe link, dar nu scrie parola.', why: 'Chiar și o simplă vizită pe un link suspect poate instala malware.'},
+        {t: 'Trimite mesajul mai departe prietenilor, să câștige și ei.', why: 'Așa ar ajuta capcana să se răspândească.'}
+      ]},
+      {q: 'c) Dacă Ioana ar fi scris deja parola, ce ar trebui să facă mai întâi?', correct: 1, options: [
+        {t: 'Să aștepte să vadă dacă se întâmplă ceva.', why: 'Fiecare minut contează: atacatorul poate schimba parola înaintea ei.'},
+        {t: 'Să-și schimbe imediat parola, să activeze 2FA și să anunțe un adult.'},
+        {t: 'Să-și șteargă aplicația de pe telefon.', why: 'Contul rămâne compromis și fără aplicație; trebuie schimbată parola.'}
+      ]}
+    ],
+    fact: 'Semnalele unui mesaj-capcană: premiu prea bun ca să fie adevărat, grabă, cerere de parolă sau de cod, greșeli de scriere.' },
+
+  /* 12 – Provocare logică (8 p: 4 perechi × 2) */
+  { id: 12, type: 'logic', points: 8, topic: 'Metode de protecție și gândire logică',
+    theme: '🧩 Dosarul celor patru agenți',
+    story: 'Patru colegi își protejează conturile, fiecare cu o metodă diferită: autentificare în doi pași, manager de parole, actualizări automate și parolă-frază.',
+    clues: [
+      'Ana primește un cod pe telefon de fiecare dată când se conectează.',
+      'Bogdan nu folosește nici manager de parole, nici parolă-frază.',
+      'Corina nu folosește actualizări automate.',
+      'Dan își amintește o parolă formată din patru cuvinte.'
+    ],
+    question: 'Folosește indiciile și află ce metodă folosește fiecare:',
+    pairs: [
+      {left: 'Ana',    right: 'autentificare în doi pași', explain: 'Codul primit pe telefon la fiecare conectare înseamnă autentificare în doi pași (indiciul 1).'},
+      {left: 'Bogdan', right: 'actualizări automate',      explain: 'Bogdan nu folosește manager sau parolă-frază, iar 2FA este a Anei, deci îi rămân actualizările automate.'},
+      {left: 'Corina', right: 'manager de parole',         explain: 'Corina nu folosește actualizări; 2FA și parola-frază sunt luate, deci folosește managerul de parole.'},
+      {left: 'Dan',    right: 'parolă-frază',              explain: 'Parola din patru cuvinte este o parolă-frază (indiciul 4).'}
+    ],
+    hint: 'Începe cu indiciile 1 și 4: ele îți spun sigur metoda Anei și pe a lui Dan.',
+    fact: 'Cea mai bună protecție le combină: parolă puternică, 2FA și dispozitive actualizate.' }
+];
+
+/* =====================================================================
+   3. INSIGNE DE PARCURS (apar în timpul jocului și la final)
+   ===================================================================== */
+const ACHIEVEMENTS = [
+  {id: 'first',     icon: '🌟', name: 'Primul cod spart',   desc: 'Prima provocare rezolvată perfect',
+   test: R => R.some(r => r.full)},
+  {id: 'streak',    icon: '🔥', name: 'Serie de foc',       desc: '3 provocări perfecte la rând',
+   test: R => { let s = 0; return R.some(r => (s = r.full ? s + 1 : 0) >= 3); }},
+  {id: 'detective', icon: '🔍', name: 'Detectiv cyber',     desc: 'Ai găsit și ai corectat regula greșită',
+   test: R => R.some(r => r.type === 'error' && r.full)},
+  {id: 'phish',     icon: '🎣', name: 'Vânător de phishing', desc: 'Ai rezolvat perfect situația cu mesajul-capcană',
+   test: R => R.some(r => r.type === 'situatie' && r.full)},
+  {id: 'logic',     icon: '🧠', name: 'Minte de analist',   desc: 'Provocarea logică rezolvată perfect',
+   test: R => R.some(r => r.type === 'logic' && r.full)},
+  {id: 'perfect',   icon: '💯', name: 'Scor perfect',       desc: '100 de puncte din 100',
+   test: R => R.length === CHALLENGES.length && R.every(r => r.full)}
+];
+
+/* =====================================================================
+   4. UTILITARE
+   ===================================================================== */
+// Creează un element; textul se inserează în siguranță (textContent)
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined && text !== null) e.textContent = text;
+  return e;
+}
+const $ = id => document.getElementById(id);
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+// Imagini cu Agentul Scut (folosesc desenul SVG definit la începutul paginii)
+function gabiFull(cls) {
+  const d = document.createElement('div');
+  d.innerHTML = '<svg class="' + cls + '" role="img" aria-label="Agentul Scut"><use href="#scut-full"></use></svg>';
+  return d.firstChild;
+}
+function gabiAvatar() {
+  const s = el('span', 'avatar');
+  s.innerHTML = '<svg role="img" aria-label="Agentul Scut"><use href="#scut-head"></use></svg>';
+  return s;
+}
+
+/* =====================================================================
+   5. RANDATOARE PE TIPURI DE EXERCIȚII
+   Fiecare returnează {ready(), check(), lock()}.
+   check() întoarce {right, total, lines:[{k:'good'|'bad'|'info', t}]}.
+   ===================================================================== */
+
+/* ---- 5.1 Alegere multiplă și Adevărat/Fals ---- */
+function renderChoice(ch, host, notify) {
+  let sel = -1;
+  const wrap = el('div', 'options' + (ch.type === 'tf' ? ' tf' : ''));
+  wrap.setAttribute('role', 'group');
+  wrap.setAttribute('aria-label', 'Variante de răspuns');
+  const btns = ch.options.map((o, i) => {
+    const b = el('button', 'opt');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', 'false');
+    if (ch.type !== 'tf') b.append(el('span', 'opt-key', String.fromCharCode(65 + i)));
+    b.append(el('span', 'opt-text', o.t));
+    b.addEventListener('click', () => {
+      sel = i;
+      btns.forEach((x, j) => {
+        x.classList.toggle('selected', j === i);
+        x.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+      });
+      notify();
+    });
+    wrap.append(b);
+    return b;
+  });
+  host.append(wrap);
+  return {
+    ready: () => sel >= 0,
+    lock: () => btns.forEach(b => { b.disabled = true; }),
+    check() {
+      const ok = sel === ch.correct;
+      const lines = [];
+      btns[ch.correct].classList.add('right');
+      if (!ok) {
+        btns[sel].classList.add('wrong');
+        lines.push({k: 'bad', t: 'Ai ales „' + ch.options[sel].t + '”. ' + (ch.options[sel].why || '')});
+      }
+      lines.push({k: ok ? 'good' : 'info',
+        t: (ok ? 'Corect! ' : 'Răspunsul corect este „' + ch.options[ch.correct].t + '”. ') + ch.explain});
+      return {right: ok ? 1 : 0, total: 1, lines};
+    }
+  };
+}
+
+/* ---- 5.2 Completare: propoziții cu un cuvânt de ales din listă ---- */
+function renderCloze(ch, host, notify) {
+  const selects = ch.sentences.map((s, i) => {
+    const p = el('p', 'cloze');
+    p.append(document.createTextNode(s.before + ' '));
+    const sel = document.createElement('select');
+    sel.className = 'cloze-select';
+    sel.setAttribute('aria-label', 'Alege cuvântul potrivit pentru propoziția ' + (i + 1));
+    const ph = el('option', '', 'Alege…');
+    ph.value = '-1';
+    sel.append(ph);
+    s.options.forEach((o, k) => { const op = el('option', '', o); op.value = String(k); sel.append(op); });
+    sel.addEventListener('change', notify);
+    p.append(sel);
+    if (s.after) p.append(document.createTextNode(' ' + s.after));
+    host.append(p);
+    return sel;
+  });
+  return {
+    ready: () => selects.every(s => s.value !== '-1'),
+    lock: () => selects.forEach(s => { s.disabled = true; }),
+    check() {
+      let right = 0;
+      const lines = [];
+      ch.sentences.forEach((s, i) => {
+        const chosen = Number(selects[i].value);
+        const full = (s.before + ' ' + s.options[s.answer] + ' ' + s.after).replace(/\s+([.,])/g, '$1');
+        if (chosen === s.answer) {
+          right++;
+          selects[i].classList.add('right');
+          lines.push({k: 'good', t: 'Corect: „' + full + '”'});
+        } else {
+          selects[i].classList.add('wrong');
+          lines.push({k: 'bad', t: 'Ai ales „' + s.options[chosen] + '”. Propoziția corectă este: „' + full + '” ' + s.explain});
+        }
+      });
+      return {right, total: ch.sentences.length, lines};
+    }
+  };
+}
+
+/* ---- 5.3 Asociere (listă de selecție pentru fiecare pereche) – și pentru provocarea logică ---- */
+function renderMatch(ch, host, notify) {
+  if (ch.clues) {
+    const ul = el('ol', 'clues');
+    ch.clues.forEach(c => ul.append(el('li', '', c)));
+    host.append(el('p', 'zone-label', 'Indicii:'), ul);
+  }
+  const rightOrder = shuffle(ch.pairs.map((p, i) => i)); // ordinea amestecată a variantelor
+  const selects = ch.pairs.map((p, i) => {
+    const row = el('div', 'match-row');
+    const id = 'match-' + ch.id + '-' + i;
+    const left = el('label', 'match-left', p.left);
+    left.htmlFor = id;
+    const sel = document.createElement('select');
+    sel.id = id;
+    sel.className = 'match-select';
+    const ph = el('option', '', 'Alege…');
+    ph.value = '-1';
+    sel.append(ph);
+    rightOrder.forEach(k => {
+      const o = el('option', '', ch.pairs[k].right);
+      o.value = String(k);
+      sel.append(o);
+    });
+    sel.addEventListener('change', notify);
+    row.append(left, el('span', 'match-arrow', '→'), sel);
+    host.append(row);
+    return sel;
+  });
+  return {
+    ready: () => selects.every(s => s.value !== '-1'),
+    lock: () => selects.forEach(s => { s.disabled = true; }),
+    check() {
+      let right = 0;
+      const lines = [];
+      ch.pairs.forEach((p, i) => {
+        const ok = Number(selects[i].value) === i;
+        if (ok) {
+          right++;
+          selects[i].classList.add('right');
+        } else {
+          selects[i].classList.add('wrong');
+          lines.push({k: 'bad', t: p.left + ' → „' + selects[i].options[selects[i].selectedIndex].text + '” nu este corect. ' + p.explain});
+        }
+      });
+      if (right === ch.pairs.length) {
+        lines.push({k: 'good', t: 'Toate perechile sunt corecte: ' + ch.pairs.map(p => p.left + ' → ' + p.right).join('; ') + '.'});
+      } else {
+        lines.unshift({k: 'info', t: 'Perechi corecte: ' + right + ' din ' + ch.pairs.length + '.'});
+      }
+      return {right, total: ch.pairs.length, lines};
+    }
+  };
+}
+
+/* ---- 5.4 Ordonarea pașilor ---- */
+function renderOrder(ch, host, notify) {
+  const n = ch.steps.length;
+  let display = shuffle(ch.steps.map((s, i) => i));
+  while (display.every((v, i) => v === i)) display = shuffle(display); // nu începe în ordinea corectă
+  const chosen = [];
+  let locked = false;
+  let marks = false;
+
+  host.append(el('p', 'zone-label', 'Pașii amestecați – apasă pe ei în ordinea corectă:'));
+  const pool = el('div', 'pool');
+  host.append(pool);
+  host.append(el('p', 'zone-label', 'Ordinea ta (apasă pe un pas ca să îl scoți):'));
+  const mine = el('ol', 'order-zone');
+  host.append(mine);
+
+  function draw(focusPool) {
+    pool.replaceChildren();
+    mine.replaceChildren();
+    display.filter(i => !chosen.includes(i)).forEach(i => {
+      const b = el('button', 'step-btn', ch.steps[i].t);
+      b.type = 'button';
+      b.disabled = locked;
+      b.addEventListener('click', () => { chosen.push(i); draw(true); notify(); });
+      pool.append(b);
+    });
+    chosen.forEach((i, pos) => {
+      const li = document.createElement('li');
+      const b = el('button', 'step-btn placed');
+      b.type = 'button';
+      b.disabled = locked;
+      if (marks) b.classList.add(i === pos ? 'right' : 'wrong');
+      b.append(el('span', 'num', String(pos + 1)), el('span', '', ch.steps[i].t));
+      b.addEventListener('click', () => { chosen.splice(pos, 1); draw(true); notify(); });
+      li.append(b);
+      mine.append(li);
+    });
+    if (focusPool && !locked) {
+      const first = pool.querySelector('button') || mine.querySelector('button');
+      if (first) first.focus();
+    }
+  }
+  draw(false);
+
+  return {
+    ready: () => chosen.length === n,
+    lock() { locked = true; draw(false); },
+    check() {
+      marks = true;
+      draw(false);
+      let right = 0;
+      chosen.forEach((v, pos) => { if (v === pos) right++; });
+      const lines = [];
+      if (right === n) {
+        lines.push({k: 'good', t: 'Toți pașii sunt la locul lor!'});
+      } else {
+        lines.push({k: 'bad', t: 'Pași la locul potrivit: ' + right + ' din ' + n + '.'});
+        lines.push({k: 'info', t: 'Ordinea corectă: ' + ch.steps.map((s, i) => (i + 1) + ') ' + s.short).join(' → ') + '.'});
+      }
+      lines.push({k: 'info', t: ch.explain});
+      return {right, total: n, lines};
+    }
+  };
+}
+
+/* ---- 5.5 Găsește greșeala: alege propoziția greșită + corectarea potrivită ---- */
+function renderError(ch, host, notify) {
+  let sel = -1, fix = -1;
+  host.append(el('p', 'zone-label', '1) Apasă pe propoziția greșită:'));
+  const box = el('div', 'calc');
+  box.setAttribute('role', 'group');
+  const lineBtns = ch.lines.map((ln, i) => {
+    const b = el('button', 'calc-line');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', 'false');
+    b.append(el('span', 'ln', String(i + 1)), el('span', '', ln));
+    b.addEventListener('click', () => {
+      sel = i;
+      lineBtns.forEach((x, j) => {
+        x.classList.toggle('selected', j === i);
+        x.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+      });
+      notify();
+    });
+    box.append(b);
+    return b;
+  });
+  host.append(box);
+
+  host.append(el('p', 'zone-label', '2) Alege corectarea potrivită pentru propoziția greșită:'));
+  const fbox = el('div', 'options');
+  fbox.setAttribute('role', 'group');
+  const fixBtns = ch.fixes.map((f, i) => {
+    const b = el('button', 'opt');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', 'false');
+    b.append(el('span', 'opt-text', f.t));
+    b.addEventListener('click', () => {
+      fix = i;
+      fixBtns.forEach((x, j) => {
+        x.classList.toggle('selected', j === i);
+        x.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+      });
+      notify();
+    });
+    fbox.append(b);
+    return b;
+  });
+  host.append(fbox);
+
+  return {
+    ready: () => sel >= 0 && fix >= 0,
+    lock() { lineBtns.concat(fixBtns).forEach(b => { b.disabled = true; }); },
+    check() {
+      const lines = [];
+      let right = 0;
+      lineBtns[ch.wrongIndex].classList.add('wrong');
+      if (sel === ch.wrongIndex) {
+        right++;
+        lines.push({k: 'good', t: 'Ai găsit propoziția greșită! ' + ch.explainLine});
+      } else {
+        lines.push({k: 'bad', t: 'Ai ales propoziția ' + (sel + 1) + '. ' + ch.lineWhy[sel] + ' ' + ch.explainLine});
+      }
+      fixBtns[ch.fixCorrect].classList.add('right');
+      if (fix === ch.fixCorrect) {
+        right++;
+        lines.push({k: 'good', t: 'Corectarea potrivită: „' + ch.fixes[fix].t + '”'});
+      } else {
+        fixBtns[fix].classList.add('wrong');
+        lines.push({k: 'bad', t: 'Ai ales „' + ch.fixes[fix].t + '”. ' + (ch.fixes[fix].why || '') +
+          ' Corectarea potrivită este: „' + ch.fixes[ch.fixCorrect].t + '”'});
+      }
+      return {right, total: 2, lines};
+    }
+  };
+}
+
+/* ---- 5.6 Situație din viața de zi cu zi: mai multe întrebări scurte ---- */
+function renderSituatie(ch, host, notify) {
+  const state = ch.groups.map(() => -1);
+  const allBtns = ch.groups.map((g, gi) => {
+    const box = el('div', 'group');
+    box.append(el('div', 'gq', g.q));
+    const wrap = el('div', 'options');
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', g.q);
+    const btns = g.options.map((o, i) => {
+      const b = el('button', 'opt');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', 'false');
+      b.append(el('span', 'opt-key', String.fromCharCode(65 + i)), el('span', 'opt-text', o.t));
+      b.addEventListener('click', () => {
+        state[gi] = i;
+        btns.forEach((x, j) => {
+          x.classList.toggle('selected', j === i);
+          x.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+        });
+        notify();
+      });
+      wrap.append(b);
+      return b;
+    });
+    box.append(wrap);
+    host.append(box);
+    return btns;
+  });
+  return {
+    ready: () => state.every(v => v >= 0),
+    lock: () => allBtns.forEach(bs => bs.forEach(b => { b.disabled = true; })),
+    check() {
+      let right = 0;
+      const lines = [];
+      ch.groups.forEach((g, gi) => {
+        allBtns[gi][g.correct].classList.add('right');
+        if (state[gi] === g.correct) {
+          right++;
+          lines.push({k: 'good', t: g.q.slice(0, 2) + ' Corect: ' + g.options[g.correct].t});
+        } else {
+          allBtns[gi][state[gi]].classList.add('wrong');
+          lines.push({k: 'bad', t: g.q.slice(0, 2) + ' ' + (g.options[state[gi]].why || '') +
+            ' Răspunsul potrivit: ' + g.options[g.correct].t});
+        }
+      });
+      return {right, total: ch.groups.length, lines};
+    }
+  };
+}
+
+const RENDERERS = {
+  mc: renderChoice, tf: renderChoice, fill: renderCloze, match: renderMatch, logic: renderMatch,
+  order: renderOrder, error: renderError, situatie: renderSituatie
+};
+
+/* =====================================================================
+   6. STAREA JOCULUI ȘI FLUXUL
+   ===================================================================== */
+let state = null;
+let playerName = '';
+
+function newState() { return {i: 0, results: [], unlocked: new Set()}; }
+function totalEarned() { return state.results.reduce((s, r) => s + r.earned, 0); }
+function totalStars()  { return state.results.filter(r => r.full).length; }
+
+function updateHud() {
+  const N = CHALLENGES.length;
+  const done = state.results.length;
+  $('bar-fill').style.width = (done / N * 100) + '%';
+  $('bar').setAttribute('aria-valuenow', String(done));
+  $('hud-points').textContent = '🪙 ' + totalEarned() + ' puncte';
+  $('hud-stars').textContent = '⭐ ' + totalStars();
+  $('hud-step').textContent = done >= N ? 'Misiune încheiată!' : 'Provocarea ' + (state.i + 1) + ' din ' + N;
+}
+
+function showScreen(name) {
+  $('screen-start').hidden = name !== 'start';
+  $('screen-quest').hidden = name !== 'quest';
+  $('screen-end').hidden = name !== 'end';
+  window.scrollTo(0, 0);
+}
+
+function startQuest() {
+  playerName = $('player-name').value.trim().slice(0, 20);
+  state = newState();
+  showScreen('quest');
+  renderChallenge();
+}
+
+/* Construiește cardul unei provocări */
+function renderChallenge() {
+  const ch = CHALLENGES[state.i];
+  const host = $('card-host');
+  host.replaceChildren();
+  updateHud();
+
+  const card = el('article', 'card');
+  card.dataset.c = String(state.i % 4);
+
+  const top = el('div', 'card-top');
+  top.append(el('span', 'tag', TYPE_LABEL[ch.type]), el('span', 'pts-chip', ch.points + ' puncte'));
+  card.append(top, el('div', 'theme', ch.theme));
+  if (ch.story) card.append(el('div', 'story', ch.story));
+  const q = el('h2', 'q', ch.question);
+  q.tabIndex = -1;
+  card.append(q);
+  if (ch.statement) card.append(el('div', 'statement', ch.statement));
+
+  const body = el('div', 'body');
+  card.append(body);
+
+  const btnCheck = el('button', 'btn btn-primary', 'Verifică ✔');
+  btnCheck.type = 'button';
+  btnCheck.disabled = true;
+  let ctrl = null;
+  const notify = () => { if (ctrl) btnCheck.disabled = !ctrl.ready(); };
+  ctrl = RENDERERS[ch.type](ch, body, notify);
+
+  if (ch.hint) {
+    const hb = el('button', 'hint-btn', '💡 Vreau un indiciu');
+    hb.type = 'button';
+    const box = el('div', 'hint-box', ch.hint);
+    box.hidden = true;
+    hb.addEventListener('click', () => { box.hidden = !box.hidden; });
+    card.append(hb, box);
+  }
+
+  const actions = el('div', 'actions');
+  actions.append(btnCheck);
+  card.append(actions);
+
+  const fbHost = el('div', '');
+  fbHost.setAttribute('role', 'status');
+  fbHost.setAttribute('aria-live', 'polite');
+  card.append(fbHost);
+
+  btnCheck.addEventListener('click', () => {
+    const res = ctrl.check();
+    ctrl.lock();
+    btnCheck.hidden = true;
+
+    const earned = Math.round(ch.points * res.right / res.total);
+    const full = res.right === res.total;
+    state.results.push({id: ch.id, type: ch.type, topic: ch.topic, max: ch.points, earned, full});
+    updateHud();
+
+    // Insigne noi deblocate
+    const fresh = ACHIEVEMENTS.filter(a => !state.unlocked.has(a.id) && a.test(state.results));
+    fresh.forEach(a => state.unlocked.add(a.id));
+
+    showFeedback(fbHost, ch, res, earned, full, fresh);
+
+    const last = state.i === CHALLENGES.length - 1;
+    const btnNext = el('button', 'btn btn-next', last ? 'Vezi rezultatul 🏆' : 'Mai departe ➜');
+    btnNext.type = 'button';
+    btnNext.addEventListener('click', () => {
+      if (last) { finish(); } else { state.i++; renderChallenge(); window.scrollTo({top: 0}); }
+    });
+    actions.append(btnNext);
+    btnNext.focus();
+  });
+
+  host.append(card);
+}
+
+/* Panoul de feedback individual (cu Agentul Scut) */
+function showFeedback(host, ch, res, earned, full, fresh) {
+  host.replaceChildren();
+  const kind = full ? 'ok' : (earned > 0 ? 'partial' : 'bad');
+  const box = el('div', 'feedback ' + kind);
+  box.append(el('div', 'fb-title', full ? '🎉 Corect!' : (earned > 0 ? '👍 Aproape corect!' : '💪 Încă nu e corect')));
+  box.append(el('div', 'fb-points', '+' + earned + ' din ' + ch.points + ' puncte' + (full ? ' • ⭐ stea câștigată' : '')));
+
+  const coach = el('div', 'coach');
+  coach.append(gabiAvatar(), el('div', '', 'Agentul Scut: ' + pick(MESSAGES[full ? 'full' : (earned > 0 ? 'part' : 'none')])));
+  box.append(coach);
+
+  res.lines.forEach(l => {
+    const line = el('div', 'fb-line');
+    line.append(el('span', 'ic', l.k === 'good' ? '✅' : (l.k === 'bad' ? '❌' : '💡')), el('span', '', l.t));
+    box.append(line);
+  });
+  if (ch.fact) box.append(el('div', 'fact', '💡 Știai că? ' + ch.fact));
+  fresh.forEach(a => box.append(el('div', 'unlock', '🏅 Insignă nouă: ' + a.icon + ' ' + a.name + ' – ' + a.desc)));
+  host.append(box);
+}
+
+/* =====================================================================
+   7. ECRANUL FINAL
+   ===================================================================== */
+function answerText(ch) {
+  switch (ch.type) {
+    case 'mc': case 'tf': return ch.options[ch.correct].t;
+    case 'fill': return ch.sentences.map(s => (s.before + ' ' + s.options[s.answer] + ' ' + s.after).replace(/\s+([.,])/g, '$1')).join(' | ');
+    case 'match': case 'logic': return ch.pairs.map(p => p.left + ' → ' + p.right).join('; ');
+    case 'order': return ch.steps.map(s => s.short).join(' → ');
+    case 'error': return 'Propoziția ' + (ch.wrongIndex + 1) + '; corectare: „' + ch.fixes[ch.fixCorrect].t + '”';
+    case 'situatie': return ch.groups.map(g => g.q.slice(0, 2) + ' ' + g.options[g.correct].t).join(' | ');
+    default: return '';
+  }
+}
+function criterion(ch) {
+  switch (ch.type) {
+    case 'mc': case 'tf': return ch.points + ' p răspuns corect; 0 p răspuns greșit';
+    case 'fill': return (ch.points / ch.sentences.length) + ' p pentru fiecare propoziție completată corect';
+    case 'match': case 'logic': return (ch.points / ch.pairs.length) + ' p pentru fiecare pereche corectă';
+    case 'order': return (ch.points / ch.steps.length) + ' p pentru fiecare pas la locul potrivit';
+    case 'error': return (ch.points / 2) + ' p pentru propoziția greșită + ' + (ch.points / 2) + ' p pentru corectarea potrivită';
+    case 'situatie': return (ch.points / ch.groups.length) + ' p pentru fiecare întrebare corectă';
+    default: return '';
+  }
+}
+function makeTable(head, rows, centerCols) {
+  const wrap = el('div', 'table-wrap');
+  const t = document.createElement('table');
+  const thead = document.createElement('thead');
+  const hr = document.createElement('tr');
+  head.forEach((h, i) => hr.append(el('th', centerCols.includes(i) ? 'c' : '', h)));
+  thead.append(hr);
+  const tb = document.createElement('tbody');
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    r.forEach((c, i) => tr.append(el('td', centerCols.includes(i) ? 'c' : '', c)));
+    tb.append(tr);
+  });
+  t.append(thead, tb);
+  wrap.append(t);
+  return wrap;
+}
+
+function confetti() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = el('div', 'confetti');
+  box.setAttribute('aria-hidden', 'true');
+  const sym = ['⭐', '🎉', '✨', '🔒', '🛡️', '🤖', '🔑'];
+  for (let i = 0; i < 36; i++) {
+    const s = el('span', '', sym[i % sym.length]);
+    s.style.left = (Math.random() * 100) + 'vw';
+    s.style.fontSize = (16 + Math.random() * 18) + 'px';
+    s.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+    s.style.animationDelay = (Math.random() * 1.2) + 's';
+    box.append(s);
+  }
+  document.body.append(box);
+  setTimeout(() => box.remove(), 6500);
+}
+
+function finish() {
+  const total = totalEarned();
+  const badge = CONFIG.badges.find(b => total >= b.min);
+  const starCount = total >= 90 ? 3 : (total >= 60 ? 2 : (total >= 30 ? 1 : 0));
+  const end = $('end-host');
+  end.replaceChildren();
+
+  // Antet cu Agentul Scut
+  const head = el('div', 'end-head');
+  const txt = el('div', 'txt');
+  txt.append(el('h2', '', playerName ? 'Bravo, ' + playerName + '! Misiune încheiată!' : 'Misiune încheiată!'),
+             el('p', '', 'Agentul Scut te felicită: ai terminat antrenamentul de agent cyber.'));
+  head.append(gabiFull('mascot'), txt);
+  end.append(head);
+
+  const body = el('div', 'end-body');
+
+  const score = el('div', 'score-big');
+  score.append(document.createTextNode(String(total)));
+  score.append(el('small', '', ' / ' + CONFIG.maxScore + ' puncte'));
+  body.append(score);
+  body.append(el('div', 'stars-row', '⭐'.repeat(starCount) + '☆'.repeat(3 - starCount)));
+  body.append(el('p', '', 'Provocări rezolvate perfect: ' + totalStars() + ' din ' + CHALLENGES.length + '.'));
+
+  // Insigna finală
+  const bc = el('div', 'badge-card');
+  bc.append(el('div', 'big-ic', badge.icon), el('h3', '', 'Insigna ta: ' + badge.name), el('p', '', badge.text));
+  body.append(bc);
+
+  // Insigne de parcurs
+  body.append(el('h3', 'section-title', 'Insignele tale de parcurs'));
+  const chips = el('div', 'chips');
+  ACHIEVEMENTS.forEach(a => {
+    const on = state.unlocked.has(a.id);
+    const c = el('span', 'chip' + (on ? '' : ' off'), (on ? a.icon : '🔒') + ' ' + a.name);
+    c.title = a.desc;
+    chips.append(c);
+  });
+  body.append(chips);
+
+  // Ce merită repetat
+  body.append(el('h3', 'section-title', 'Ce mai putem învăța'));
+  const weak = [...new Set(state.results.filter(r => r.earned < r.max).map(r => r.topic))];
+  body.append(el('div', 'review', weak.length ? '📚 ' + weak.join(' • ') : '🎉 Nimic de repetat – ai rezolvat tot perfect!'));
+
+  // Tabel cu punctajul pe provocări
+  body.append(el('h3', 'section-title', 'Rezultatele tale'));
+  body.append(makeTable(
+    ['Nr.', 'Tip de provocare', 'Punctaj'],
+    state.results.map((r, i) => [String(i + 1), TYPE_LABEL[r.type], (r.full ? '⭐ ' : '') + r.earned + ' / ' + r.max]),
+    [0, 2]
+  ));
+
+  // Barem de corectare
+  const det = document.createElement('details');
+  det.append(el('summary', '', '📋 Barem de corectare (pentru profesor)'));
+  det.append(makeTable(
+    ['Nr.', 'Răspuns corect', 'Punctaj', 'Criteriu de acordare'],
+    CHALLENGES.map((c, i) => [String(i + 1), answerText(c), String(c.points), criterion(c)]),
+    [0, 2]
+  ));
+  det.append(el('p', '', 'Total: ' + CONFIG.maxScore + ' de puncte. Insigne: ' +
+    CONFIG.badges.map(b => b.icon + ' ' + b.name + ' (de la ' + b.min + ' p)').join(' • ') + '.'));
+  body.append(det);
+
+  // Butoane
+  const actions = el('div', 'end-actions');
+  const again = el('button', 'btn btn-primary', '🔄 Reia activitatea');
+  again.type = 'button';
+  again.addEventListener('click', () => { state = newState(); showScreen('quest'); renderChallenge(); });
+  const home = el('button', 'btn btn-ghost', '🏠 Ecranul de start');
+  home.type = 'button';
+  home.addEventListener('click', () => showScreen('start'));
+  const print = el('button', 'btn btn-yellow', '🖨️ Tipărește');
+  print.type = 'button';
+  print.addEventListener('click', () => { det.open = true; window.print(); });
+  actions.append(again, home, print);
+  body.append(actions);
+
+  end.append(body);
+  showScreen('end');
+  if (total >= 75) confetti();
+
+  // Integrare în platformă: eveniment + mesaj către pagina părinte (iframe)
+  const detail = {
+    questId: CONFIG.questId, title: CONFIG.title, player: playerName,
+    score: total, max: CONFIG.maxScore, badge: badge.name,
+    results: state.results.map(r => ({id: r.id, type: r.type, earned: r.earned, max: r.max}))
+  };
+  try { document.dispatchEvent(new CustomEvent('codequest:complete', {detail})); } catch (e) { /* ignorat */ }
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(Object.assign({type: 'codequest:complete'}, detail), '*');
+    }
+  } catch (e) { /* ignorat */ }
+}
+
+/* =====================================================================
+   8. INIȚIALIZARE
+   ===================================================================== */
+function init() {
+  // Simboluri de natură în fundal
+  const fl = $('floaters');
+  const syms = ['🔒', '🛡️', '🔑', '💻', '🤖', '📱', '🧩', '⚠️', '🛰️', '📡'];
+  for (let i = 0; i < 16; i++) {
+    const s = el('span', '', syms[i % syms.length]);
+    s.style.left = (Math.random() * 94) + '%';
+    s.style.top = (Math.random() * 90) + '%';
+    s.style.fontSize = (26 + Math.random() * 34) + 'px';
+    s.style.animationDuration = (6 + Math.random() * 7) + 's';
+    s.style.animationDelay = (-Math.random() * 8) + 's';
+    fl.append(s);
+  }
+
+  // Insignele posibile, afișate pe ecranul de start
+  const tiers = $('tiers');
+  CONFIG.badges.slice().reverse().forEach(b => {
+    const d = el('div', 'tier');
+    d.append(el('b', '', b.icon + ' ' + b.name), document.createTextNode('de la ' + b.min + ' puncte'));
+    tiers.append(d);
+  });
+
+  $('btn-start').addEventListener('click', startQuest);
+  $('player-name').addEventListener('keydown', e => { if (e.key === 'Enter') startQuest(); });
+}
+
+init();
+
+})();
+</script>
+</body>
+</html>

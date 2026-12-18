@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expediția Naturii cu Domnul Gabi – Pământul, mediul nostru de viață</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<!--
+  ============================================================================
+  CodeQuest: „Expediția Naturii cu Domnul Gabi – Pământul, mediul nostru de viață”
+  Disciplina: Științe ale naturii (Explorarea mediului) – clasa a III-a
+  Teme: Pământul – mediu de viață (apa, aerul, solul, surse de apă); resurse naturale;
+        mișcarea apei; schimbări ale stării de agregare, circuitul apei;
+        fenomene ale naturii; influența omului asupra mediului (poluarea).
+
+  Fișier autonom: HTML5 + CSS3 + JavaScript vanilla, fără biblioteci externe,
+  funcționează offline (se deschide direct în browser, fără server).
+
+  CUM SE MODIFICĂ:
+   - Toate provocările sunt în lista CHALLENGES (secțiunea 2 din script).
+   - Punctajele se schimbă în câmpul „points” al fiecărei provocări (suma = 100).
+   - Culorile se schimbă în variabilele CSS din :root.
+   - Prezentatorul „Domnul Gabi” este desenat în SVG (blocul <defs> de la începutul <body>).
+   - Integrare în platformă: la final se emite evenimentul „codequest:complete”
+     (document) și un mesaj postMessage către fereastra părinte (iframe).
+  ============================================================================
+-->
+<style>
+/* ===================== 1. VARIABILE ȘI BAZĂ ===================== */
+:root{
+  --turq:#12b5b0; --turq-d:#0a7f86; --turq-l:#d9f6f4;
+  --yellow:#ffd23f; --yellow-l:#fff5cc;
+  --orange:#ff8c42; --orange-d:#d9600f; --orange-l:#ffe6d2;
+  --purple:#7b5cd6; --purple-d:#5a3fb0; --purple-l:#ece6ff;
+  --ink:#1f2a44; --muted:#52607a;
+  --ok:#1e9e5a; --ok-l:#dff6e8; --bad:#d9482b; --bad-l:#ffe5df;
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; color:var(--ink); font-size:18px; line-height:1.45;
+  font-family:'Nunito','Trebuchet MS','Segoe UI','Comic Sans MS',system-ui,-apple-system,sans-serif;
+  background:
+    linear-gradient(rgba(18,181,176,.13) 1px,transparent 1px) 0 0/28px 28px fixed,
+    linear-gradient(90deg,rgba(18,181,176,.13) 1px,transparent 1px) 0 0/28px 28px fixed,
+    linear-gradient(160deg,#e6faf8 0%,#fff9de 55%,#efe9ff 100%) fixed; /* fundal de caiet cu pătrățele */
+}
+[hidden]{display:none!important}
+#app{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:14px 14px 60px}
+h1,h2,h3{margin:0}
+button,input,select{font-family:inherit}
+:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
+
+/* Simboluri de natură care plutesc în fundal */
+.floaters{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.floaters span{position:absolute;opacity:.16;animation:float ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-28px) rotate(12deg)}}
+
+/* ===================== 2. BUTOANE ===================== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-weight:800;font-size:1.1rem;border:0;border-radius:999px;padding:12px 26px;min-height:52px;
+  cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .08s,box-shadow .08s,opacity .2s;
+}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--turq-d);color:#fff}
+.btn-next{background:var(--purple);color:#fff}
+.btn-yellow{background:var(--yellow);color:#4a3500}
+.btn-ghost{background:#fff;color:var(--purple-d);border:3px solid var(--purple);box-shadow:none}
+.btn.big{font-size:1.3rem;padding:16px 34px}
+
+/* ===================== 3. ECRAN DE START ===================== */
+.panel{background:#fff;border-radius:var(--radius);box-shadow:0 10px 30px rgba(60,40,120,.14);overflow:hidden}
+.hero-top{
+  display:flex;align-items:center;gap:16px;padding:20px 20px 0;color:#fff;
+  background:linear-gradient(120deg,var(--turq-d) 0%,var(--purple) 100%);
+}
+.mascot{width:128px;height:154px;flex:none;align-self:flex-end;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.hero-title{padding-bottom:20px}
+.kicker{margin:0 0 6px;font-size:.85rem;font-weight:800;letter-spacing:.3px;opacity:.95}
+.hero h1{font-size:1.85rem;line-height:1.15}
+.hero h1 span{display:block;color:var(--yellow);font-size:1.2rem;margin-top:4px}
+.hero-body{padding:18px 20px 24px}
+.lead{margin:0 0 12px;font-size:1.1rem}
+.howto{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
+.howto li{display:flex;gap:10px;align-items:flex-start;background:var(--turq-l);border-radius:14px;padding:8px 12px;font-weight:700}
+.name-box label{display:block;font-weight:800;margin-bottom:6px}
+.name-box input{
+  width:100%;max-width:340px;font-size:1.15rem;font-weight:700;padding:12px 14px;border:3px solid #b9c3d9;border-radius:14px;color:var(--ink)
+}
+.name-box input:focus{border-color:var(--purple);outline:none;box-shadow:0 0 0 4px var(--purple-l)}
+.start-actions{margin:18px 0 6px}
+.tiers{margin-top:18px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.tier{background:var(--yellow-l);border-radius:14px;padding:8px 10px;font-size:.9rem;font-weight:700}
+.tier b{display:block}
+
+/* ===================== 4. BARA DE PROGRES (HUD) ===================== */
+.hud{
+  position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);
+  border-radius:0 0 var(--radius) var(--radius);padding:10px 16px 12px;box-shadow:0 6px 18px rgba(60,40,120,.15);
+}
+.hud-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:900}
+.hud-stats{display:flex;gap:10px}
+.hud-stats span{background:var(--yellow-l);color:#6b4a00;border-radius:999px;padding:3px 12px;font-size:.95rem}
+.bar{height:18px;border-radius:999px;background:#e4e9f3;margin:8px 0 4px;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--turq),var(--yellow),var(--orange));transition:width .5s ease}
+.hud-step{font-size:.9rem;font-weight:800;color:var(--muted)}
+
+/* ===================== 5. CARDURI DE EXERCIȚII ===================== */
+.card{
+  --c:var(--turq);
+  background:#fff;border-radius:var(--radius);padding:18px 18px 22px;margin-top:16px;
+  box-shadow:0 10px 30px rgba(60,40,120,.13);border-top:10px solid var(--c);animation:pop .35s ease;
+}
+.card[data-c="1"]{--c:var(--yellow)}
+.card[data-c="2"]{--c:var(--orange)}
+.card[data-c="3"]{--c:var(--purple)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{background:var(--purple-l);color:var(--purple-d);font-weight:900;border-radius:999px;padding:4px 14px;font-size:.9rem}
+.pts-chip{background:var(--yellow-l);color:#6b4a00;font-weight:900;border-radius:999px;padding:4px 14px;font-size:.9rem}
+.theme{margin:12px 0 4px;font-weight:900;color:var(--turq-d);font-size:1.05rem}
+.story{background:var(--turq-l);border-radius:16px;padding:10px 14px;margin:8px 0;font-weight:600}
+.q{font-size:1.25rem;font-weight:900;margin:12px 0 14px;outline:none}
+.statement{
+  font-size:1.3rem;font-weight:900;text-align:center;background:var(--yellow-l);
+  border:3px dashed var(--orange);border-radius:18px;padding:16px;margin:10px 0 14px
+}
+.clues{margin:6px 0 12px;padding:10px 14px 10px 30px;background:var(--orange-l);border-radius:14px;font-weight:700}
+.clues li{margin:4px 0}
+.zone-label{margin:12px 0 4px;font-weight:800;color:var(--muted)}
+
+/* Variante de răspuns (alegere multiplă, Adevărat/Fals, situații) */
+.options{display:grid;gap:10px}
+.options.tf{grid-template-columns:1fr 1fr}
+.opt{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-weight:800;font-size:1.1rem;
+  padding:12px 14px;border-radius:16px;border:3px solid #d5dbe8;background:#fff;cursor:pointer;min-height:56px;color:var(--ink)
+}
+.options.tf .opt{justify-content:center;text-align:center}
+.opt:hover:not(:disabled){border-color:var(--purple)}
+.opt.selected{border-color:var(--purple);background:var(--purple-l)}
+.opt.right{border-color:var(--ok);background:var(--ok-l)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-l)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt-key{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:#4a3500;font-weight:900}
+.group{margin:14px 0;padding:12px;border-radius:16px;background:#f5f9fc}
+.gq{font-weight:900;margin-bottom:8px}
+
+/* Completare (propoziții cu cuvânt de ales) */
+.cloze{font-size:1.2rem;font-weight:800;margin:14px 0;line-height:2.2}
+.cloze-select{
+  font-size:1.1rem;font-weight:800;padding:6px 10px;border:3px solid #b9c3d9;border-radius:12px;
+  background:#fff;color:var(--ink);min-height:46px;margin:0 4px;max-width:100%
+}
+.cloze-select.right,.match-select.right{border-color:var(--ok);background:var(--ok-l)}
+.cloze-select.wrong,.match-select.wrong{border-color:var(--bad);background:var(--bad-l)}
+
+/* Asociere */
+.match-row{display:grid;grid-template-columns:minmax(6.5em,auto) 1.4em 1fr;gap:8px;align-items:center;margin:10px 0}
+.match-left{font-size:1.15rem;font-weight:900;background:var(--yellow-l);border-radius:12px;padding:8px 12px;text-align:center}
+.match-arrow{text-align:center;font-weight:900;color:var(--purple-d)}
+.match-select{
+  width:100%;font-size:1.05rem;font-weight:800;padding:10px;border:3px solid #b9c3d9;border-radius:14px;
+  background:#fff;color:var(--ink);min-height:50px
+}
+
+/* Ordonare */
+.pool,.order-zone{display:grid;gap:8px}
+.order-zone{list-style:none;margin:0;padding:10px;border:3px dashed #b9c3d9;border-radius:16px;min-height:64px}
+.step-btn{
+  display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font-weight:700;font-size:1.05rem;
+  padding:10px 12px;border-radius:14px;border:3px solid #d5dbe8;background:#fff;cursor:pointer;color:var(--ink)
+}
+.step-btn.placed{border-color:var(--turq);background:var(--turq-l)}
+.step-btn.right{border-color:var(--ok);background:var(--ok-l)}
+.step-btn.wrong{border-color:var(--bad);background:var(--bad-l)}
+.step-btn:disabled{cursor:default;color:var(--ink)}
+.step-btn .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.95rem}
+
+/* Găsește greșeala */
+.calc{display:grid;gap:8px}
+.calc-line{
+  display:flex;gap:12px;align-items:center;width:100%;text-align:left;font-size:1.08rem;font-weight:800;
+  padding:10px 12px;border-radius:14px;border:3px solid #d5dbe8;background:#fff;cursor:pointer;color:var(--ink)
+}
+.calc-line .ln{flex:none;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:900}
+.calc-line.selected{border-color:var(--purple);background:var(--purple-l)}
+.calc-line.wrong{border-color:var(--bad);background:var(--bad-l)}
+.calc-line:disabled{cursor:default;color:var(--ink)}
+
+/* Indiciu */
+.hint-btn{margin-top:14px;background:var(--orange-l);color:#7a3a00;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:1rem;cursor:pointer}
+.hint-box{margin-top:8px;background:var(--orange-l);border-radius:14px;padding:10px 14px;font-weight:700}
+
+/* Acțiuni și feedback */
+.actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.feedback{margin-top:18px;border-radius:18px;padding:14px 16px;border:3px solid}
+.feedback.ok{background:var(--ok-l);border-color:var(--ok)}
+.feedback.partial{background:var(--yellow-l);border-color:#e0a800}
+.feedback.bad{background:var(--bad-l);border-color:var(--bad)}
+.fb-title{font-size:1.2rem;font-weight:900}
+.fb-points{font-weight:900;margin:2px 0 8px}
+.coach{display:flex;gap:10px;align-items:center;margin:6px 0 10px;font-weight:800}
+.avatar svg{display:block;width:60px;height:60px;border-radius:50%;background:#fff;border:3px solid var(--turq);flex:none}
+.fb-line{display:flex;gap:8px;margin:6px 0;font-weight:600}
+.fb-line .ic{flex:none}
+.fact{margin-top:10px;background:var(--turq-l);border-radius:14px;padding:8px 12px;font-weight:600}
+.unlock{margin-top:10px;background:var(--purple-l);border-radius:14px;padding:8px 12px;font-weight:800;color:var(--purple-d)}
+
+/* ===================== 6. ECRAN FINAL ===================== */
+.end-head{display:flex;align-items:flex-end;gap:14px;padding:18px 18px 0;background:linear-gradient(120deg,var(--turq-d),var(--purple));color:#fff}
+.end-head .mascot{width:100px;height:120px}
+.end-head .txt{padding-bottom:16px}
+.end-head h2{font-size:1.5rem}
+.end-body{padding:18px 18px 26px}
+.score-big{text-align:center;font-size:3.4rem;font-weight:900;color:var(--purple-d);line-height:1}
+.score-big small{font-size:1.2rem;color:var(--muted)}
+.stars-row{text-align:center;font-size:2.2rem;margin:8px 0}
+.badge-card{margin:14px 0;text-align:center;background:var(--yellow-l);border:4px solid var(--yellow);border-radius:22px;padding:14px}
+.badge-card .big-ic{font-size:3.4rem;line-height:1}
+.badge-card h3{font-size:1.4rem;margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.chip{background:var(--purple-l);color:var(--purple-d);border-radius:999px;padding:5px 14px;font-weight:800;font-size:.95rem}
+.chip.off{background:#eef0f5;color:#8b94a8}
+.section-title{margin:20px 0 6px;font-size:1.15rem;font-weight:900;color:var(--turq-d)}
+.review{background:var(--orange-l);border-radius:14px;padding:10px 14px;font-weight:700}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:7px 8px;border-bottom:2px solid #e8ebf3;text-align:left;vertical-align:top}
+th{background:var(--turq-l);font-weight:900}
+td.c,th.c{text-align:center;white-space:nowrap}
+details{margin-top:16px;background:#f6f8fc;border-radius:14px;padding:10px 14px}
+summary{cursor:pointer;font-weight:900;color:var(--purple-d)}
+.end-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+
+/* Confetti */
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti span{position:absolute;top:-40px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+/* ===================== 7. RESPONSIVE / ACCESIBILITATE / PRINT ===================== */
+@media (max-width:520px){
+  body{font-size:17px}
+  .hero h1{font-size:1.45rem}
+  .hero h1 span{font-size:1.02rem}
+  .mascot{width:92px;height:110px}
+  .options.tf{grid-template-columns:1fr}
+  .match-row{grid-template-columns:1fr 1.2em 1.4fr;gap:6px}
+  .score-big{font-size:2.8rem}
+  .end-head .mascot{width:76px;height:92px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  .eq-acasa,.floaters,.hud,.btn,.end-actions{display:none!important}
+  body{background:#fff}
+  .panel{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<!-- Buton de întoarcere la pagina principală EduQuest Primar -->
+<a href="../index.html" class="eq-acasa" style="position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:12px;z-index:60;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#5a3fb0;border:3px solid #7b5cd6;border-radius:999px;padding:8px 16px;font:800 15px Nunito,'Trebuchet MS',sans-serif;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.12)" aria-label="Înapoi la EduQuest Primar">🏠 EduQuest</a>
+
+<!-- =====================================================================
+     DOMNUL GABI – personaj original desenat în SVG
+     (un bărbat cu pielea închisă la culoare, musculos, tuns buzzcut, îmbrăcat simplu).
+     Este definit o singură dată și refolosit în pagină prin <use>.
+     ===================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Capul -->
+    <g id="gabi-head-g">
+      <ellipse cx="67" cy="66" rx="7" ry="10" fill="#5a381d"/>
+      <ellipse cx="133" cy="66" rx="7" ry="10" fill="#5a381d"/>
+      <ellipse cx="100" cy="62" rx="31" ry="37" fill="#6b4423"/>
+      <!-- tunsoare buzzcut -->
+      <path d="M69 57 Q67 24 100 24 Q133 24 131 57 Q124 41 100 41 Q76 41 69 57 Z" fill="#15100c"/>
+      <!-- sprâncene -->
+      <path d="M80 54 L96 55" stroke="#15100c" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M104 55 L120 54" stroke="#15100c" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- ochi -->
+      <ellipse cx="88" cy="65" rx="6.5" ry="5.2" fill="#fff"/>
+      <ellipse cx="112" cy="65" rx="6.5" ry="5.2" fill="#fff"/>
+      <circle cx="89" cy="66" r="3.3" fill="#1b110a"/>
+      <circle cx="113" cy="66" r="3.3" fill="#1b110a"/>
+      <circle cx="90" cy="64.8" r="1.1" fill="#fff"/>
+      <circle cx="114" cy="64.8" r="1.1" fill="#fff"/>
+      <!-- nas -->
+      <path d="M94 80 Q100 85 106 80" stroke="#4a2c14" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- obraji -->
+      <circle cx="78" cy="82" r="5" fill="#8a5a31" opacity=".45"/>
+      <circle cx="122" cy="82" r="5" fill="#8a5a31" opacity=".45"/>
+      <!-- zâmbet -->
+      <path d="M85 90 Q100 105 115 90 Q100 95 85 90 Z" fill="#fff" stroke="#3b1f0e" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Doar capul (pentru mesajele de feedback) -->
+    <symbol id="gabi-head" viewBox="58 18 84 86">
+      <use href="#gabi-head-g"/>
+    </symbol>
+
+    <!-- Domnul Gabi întreg: tricou simplu, pantaloni, brațe puternice -->
+    <symbol id="gabi-full" viewBox="0 0 200 240">
+      <!-- pantaloni -->
+      <path d="M54 200 H146 V240 H54 Z" fill="#2f3e5c"/>
+      <path d="M100 205 V240" stroke="#222f48" stroke-width="3"/>
+      <!-- brațe foarte puternice: biceps mari și antebrațe groase -->
+      <ellipse cx="30" cy="166" rx="21" ry="32" fill="#6b4423"/>
+      <ellipse cx="170" cy="166" rx="21" ry="32" fill="#6b4423"/>
+      <path d="M20 150 Q12 168 22 188" stroke="#8a5a31" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"/>
+      <path d="M180 150 Q188 168 178 188" stroke="#8a5a31" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"/>
+      <ellipse cx="28" cy="208" rx="16" ry="23" fill="#6b4423"/>
+      <ellipse cx="172" cy="208" rx="16" ry="23" fill="#6b4423"/>
+      <circle cx="28" cy="231" r="12" fill="#6b4423"/>
+      <circle cx="172" cy="231" r="12" fill="#6b4423"/>
+      <!-- gât gros -->
+      <rect x="80" y="90" width="40" height="28" rx="12" fill="#5a381d"/>
+      <!-- tricou simplu, închis la culoare, mulat pe corp (umeri largi, talie îngustă) -->
+      <path d="M30 130 Q52 104 86 106 L114 106 Q148 104 170 130 L177 162 L158 170 L146 205 L54 205 L42 170 L23 162 Z"
+            fill="#22384a" stroke="#14232f" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M84 106 Q100 128 116 106 Z" fill="#5a381d" stroke="#14232f" stroke-width="3" stroke-linejoin="round"/>
+      <!-- pectorali și abdomen (linii mai deschise pe tricou) -->
+      <path d="M60 138 Q82 170 100 154 Q118 170 140 138" fill="none" stroke="#4d6f86" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M100 156 V198 M82 180 H118 M84 192 H116" fill="none" stroke="#3a566a" stroke-width="3" stroke-linecap="round"/>
+      <!-- capul -->
+      <use href="#gabi-head-g"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="floaters" id="floaters" aria-hidden="true"></div>
+
+<main id="app">
+
+  <!-- ===================== ECRAN DE START ===================== -->
+  <section id="screen-start" class="panel hero" aria-labelledby="quest-title">
+    <div class="hero-top">
+      <svg class="mascot" role="img" aria-label="Domnul Gabi, prezentatorul expediției"><use href="#gabi-full"/></svg>
+      <div class="hero-title">
+        <p class="kicker">CodeQuest • Științe ale naturii (Explorarea mediului) • Clasa a III-a</p>
+        <h1 id="quest-title">Expediția Naturii cu Domnul Gabi <span>– Pământul, mediul nostru de viață</span></h1>
+      </div>
+    </div>
+    <div class="hero-body">
+      <p class="lead">Salut, exploratorule! Eu sunt <strong>Domnul Gabi</strong>. Te invit într-o expediție prin natură: vom afla lucruri despre <strong>apă, aer și sol</strong>, despre <strong>circuitul apei</strong>, <strong>fenomenele naturii</strong> și despre cum putem avea grijă de mediu. Te așteaptă <strong>12 provocări</strong>!</p>
+      <ul class="howto">
+        <li><span aria-hidden="true">📖</span> Citește cerința și alege răspunsul potrivit.</li>
+        <li><span aria-hidden="true">✔️</span> Apasă „Verifică” ca să afli dacă ai nimerit.</li>
+        <li><span aria-hidden="true">⭐</span> Primești puncte (în total 100), stele și insigne.</li>
+        <li><span aria-hidden="true">💡</span> Dacă greșești, citești explicația și mergi mai departe.</li>
+      </ul>
+      <div class="name-box">
+        <label for="player-name">Cum te cheamă? (poți lăsa gol)</label>
+        <input id="player-name" type="text" maxlength="20" autocomplete="off" placeholder="Numele tău">
+      </div>
+      <div class="start-actions">
+        <button id="btn-start" class="btn btn-primary big" type="button">🚀 Pornim expediția!</button>
+      </div>
+      <div class="tiers" id="tiers" aria-label="Insignele pe care le poți câștiga"></div>
+    </div>
+  </section>
+
+  <!-- ===================== ECRAN DE JOC ===================== -->
+  <section id="screen-quest" hidden>
+    <div class="hud" id="hud">
+      <div class="hud-row">
+        <span>🌍 Expediția Naturii</span>
+        <span class="hud-stats"><span id="hud-points">🪙 0 puncte</span><span id="hud-stars">⭐ 0</span></span>
+      </div>
+      <div class="bar" id="bar" role="progressbar" aria-label="Progresul expediției" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
+        <div class="bar-fill" id="bar-fill"></div>
+      </div>
+      <div class="hud-step" id="hud-step">Provocarea 1</div>
+    </div>
+    <div id="card-host"></div>
+  </section>
+
+  <!-- ===================== ECRAN FINAL ===================== -->
+  <section id="screen-end" class="panel" hidden aria-live="polite">
+    <div id="end-host"></div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+'use strict';
+
+/* =====================================================================
+   1. CONFIGURARE
+   ===================================================================== */
+const CONFIG = {
+  questId: 'expeditia-naturii-gabi-cls3',
+  title: 'Expediția Naturii cu Domnul Gabi – Pământul, mediul nostru de viață',
+  maxScore: 100,
+  // Insignele finale, în ordine descrescătoare după scorul minim
+  badges: [
+    {min: 90, icon: '🏆', name: 'Explorator de Aur',   text: 'Cunoști de minune apa, aerul și solul! Domnul Gabi este mândru de tine.'},
+    {min: 75, icon: '🥈', name: 'Explorator de Argint', text: 'Rezultat foarte bun! Încă puțin și ajungi pe prima treaptă.'},
+    {min: 50, icon: '🥉', name: 'Explorator de Bronz',  text: 'Ai făcut progrese frumoase! Mai citește despre apă și aer și reia expediția.'},
+    {min: 0,  icon: '🌱', name: 'Ucenic Explorator',    text: 'Ai pornit la drum și asta contează! Citește explicațiile și încearcă din nou.'}
+  ]
+};
+
+const TYPE_LABEL = {
+  mc: 'Alegere multiplă', tf: 'Adevărat sau Fals', fill: 'Completează propoziția',
+  match: 'Asociază', order: 'Ordonează pașii', error: 'Găsește greșeala',
+  situatie: 'Situație din viața de zi cu zi', logic: 'Provocare logică'
+};
+
+// Mesajele de încurajare ale Domnului Gabi
+const MESSAGES = {
+  full: ['Bravo, explorator! Ai nimerit tot!', 'Excelent! Așa se explorează natura!', 'Super! Încă o stea pentru tine!', 'Foarte bine! Ești un adevărat cercetător!'],
+  part: ['Aproape ai reușit! Citește explicația și vei înțelege.', 'O parte bună! Mai ai puțin până la perfect.', 'Bun început, explorator! Vezi ce a ieșit greșit.'],
+  none: ['Nu-i nimic! Exploratorii învață din greșeli.', 'Citește explicația și data viitoare îți va ieși!', 'Chiar și Domnul Gabi a greșit când a început! Mergem mai departe.']
+};
+
+/* =====================================================================
+   2. PROVOCĂRILE (12 provocări, total 100 de puncte)
+   Tipuri: mc, tf, fill, match, order, error, situatie, logic
+   Punctaj: 8+6+8+10+8+6+8+10+10+6+12+8 = 100
+   ===================================================================== */
+const CHALLENGES = [
+
+  /* 1 – Alegere multiplă (8 p) */
+  { id: 1, type: 'mc', points: 8, topic: 'Surse de apă',
+    theme: '💧 Izvorul',
+    story: 'Domnul Gabi te duce la malul unei ape și te întreabă despre sursele de apă.',
+    question: 'Care dintre aceste surse de apă are, de obicei, apă sărată?',
+    options: [
+      {t: 'Izvorul', why: 'Izvorul este locul de unde iese apă dulce din pământ.'},
+      {t: 'Fântâna', why: 'Fântâna aduce la suprafață apă dulce din pământ.'},
+      {t: 'Marea'},
+      {t: 'Râul', why: 'Apa râurilor este dulce, nu sărată.'}
+    ],
+    correct: 2,
+    explain: 'Marea și oceanul au apă sărată, de aceea nu o putem bea. Izvoarele, fântânile și râurile au apă dulce.',
+    fact: 'Pe Pământ, cea mai mare parte a apei se află în mări și oceane.' },
+
+  /* 2 – Adevărat / Fals (6 p) */
+  { id: 2, type: 'tf', points: 6, topic: 'Aerul',
+    theme: '🌬️ Poiana Vântului',
+    story: 'Domnul Gabi a scris o propoziție pe un panou, în mijlocul poienii.',
+    question: 'Este propoziția adevărată sau falsă?',
+    statement: 'Aerul este în jurul nostru, chiar dacă nu îl putem vedea.',
+    options: [
+      {t: '✅ Adevărat'},
+      {t: '❌ Fals', why: 'Propoziția este adevărată: aerul nu se vede, dar îl simțim când bate vântul.'}
+    ],
+    correct: 0,
+    explain: 'Adevărat. Aerul nu se vede, dar îl simțim în vânt și ne ajută să respirăm.',
+    fact: 'Aerul este un amestec de gaze. Oxigenul din aer ne ajută să respirăm.' },
+
+  /* 3 – Completare (8 p: 4 + 4) */
+  { id: 3, type: 'fill', points: 8, topic: 'Apa, aerul și solul',
+    theme: '🌱 Pădurea Solului',
+    story: 'Domnul Gabi a scris două propoziții, dar au rămas locuri goale.',
+    question: 'Alege cuvântul potrivit pentru fiecare loc gol:',
+    sentences: [
+      {before: 'Apa, aerul și', after: 'sunt componente ale mediului de viață.',
+       options: ['solul', 'norul', 'ploaia', 'vântul'], answer: 0,
+       explain: 'Mediul de viață are trei componente: apa, aerul și solul. Norul, ploaia și vântul sunt fenomene ale naturii.'},
+      {before: 'Oamenii și animalele au nevoie de', after: 'din aer ca să respire.',
+       options: ['praf', 'oxigen', 'fum', 'abur'], answer: 1,
+       explain: 'Din aer luăm oxigenul, un gaz de care avem nevoie ca să respirăm. Fumul și praful murdăresc aerul.'}
+    ],
+    fact: 'Solul este stratul de la suprafața uscatului în care cresc plantele.' },
+
+  /* 4 – Asociere (10 p: 5 perechi × 2) */
+  { id: 4, type: 'match', points: 10, topic: 'Fenomene ale naturii',
+    theme: '⛈️ Dealul Furtunii',
+    story: 'Pe deal a început o furtună. Domnul Gabi te roagă să recunoști fenomenele naturii.',
+    question: 'Potrivește fiecare fenomen cu descrierea lui:',
+    pairs: [
+      {left: 'Ploaia',    right: 'picături de apă care cad din nori', explain: 'Ploaia este formată din picături de apă care cad din nori.'},
+      {left: 'Ninsoarea', right: 'fulgi de zăpadă care cad din nori', explain: 'Ninsoarea înseamnă fulgi de zăpadă care cad din nori.'},
+      {left: 'Vântul',    right: 'aer în mișcare', explain: 'Vântul este aerul în mișcare.'},
+      {left: 'Fulgerul',  right: 'lumină puternică pe cer, în timpul furtunii', explain: 'Fulgerul este lumina puternică pe care o vedem pe cer în timpul furtunii.'},
+      {left: 'Tunetul',   right: 'zgomot puternic care se aude după fulger', explain: 'Tunetul este zgomotul puternic care se aude după fulger.'}
+    ],
+    fact: 'Lumina fulgerului ajunge la noi mai repede decât zgomotul tunetului, de aceea vedem fulgerul înainte să auzim tunetul.' },
+
+  /* 5 – Alegere multiplă (8 p) */
+  { id: 5, type: 'mc', points: 8, topic: 'Stările de agregare ale apei',
+    theme: '❄️ Muntele Înghețat',
+    story: 'Soarele a ieșit și gheața de pe munte începe să se topească.',
+    question: 'În ce stare de agregare se află apa după ce gheața se topește?',
+    options: [
+      {t: 'Solidă', why: 'Starea solidă este starea gheții, înainte de topire.'},
+      {t: 'Lichidă'},
+      {t: 'Gazoasă', why: 'Starea gazoasă apare când apa se evaporă, adică se transformă în vapori.'},
+      {t: 'Apa dispare', why: 'Apa nu dispare: doar își schimbă starea.'}
+    ],
+    correct: 1,
+    explain: 'Topirea este trecerea apei din stare solidă (gheață) în stare lichidă. Apa nu dispare, doar își schimbă starea.',
+    fact: 'Apa lichidă îngheață când se răcește foarte tare și devine gheață.' },
+
+  /* 6 – Adevărat / Fals (6 p) */
+  { id: 6, type: 'tf', points: 6, topic: 'Mișcarea apei pe suprafața Pământului',
+    theme: '🏞️ Râul Călător',
+    story: 'Domnul Gabi privește un pârâu care coboară de pe munte.',
+    question: 'Este propoziția adevărată sau falsă?',
+    statement: 'Apa curgătoare se mișcă de la vale spre deal.',
+    options: [
+      {t: '✅ Adevărat', why: 'Apa curge de la locurile mai înalte către cele mai joase, adică de la deal la vale.'},
+      {t: '❌ Fals'}
+    ],
+    correct: 1,
+    explain: 'Fals. Apa curge de la deal la vale, adică din locurile mai înalte spre cele mai joase. Așa se adună pâraiele în râuri.',
+    fact: 'Pâraiele se unesc în râuri, iar râurile se varsă în lacuri, mări sau oceane.' },
+
+  /* 7 – Completare (8 p: 4 + 4) */
+  { id: 7, type: 'fill', points: 8, topic: 'Circuitul apei',
+    theme: '☁️ Cerul',
+    story: 'Soarele încălzește apa. Domnul Gabi te întreabă ce se întâmplă mai departe.',
+    question: 'Alege cuvântul potrivit pentru fiecare loc gol:',
+    sentences: [
+      {before: 'Când apa se încălzește, ea se transformă în vapori. Acest fenomen se numește', after: '.',
+       options: ['evaporare', 'înghețare', 'topire', 'ploaie'], answer: 0,
+       explain: 'Evaporarea este trecerea apei din stare lichidă în stare gazoasă (vapori). Înghețarea și topirea sunt schimbări între apă și gheață.'},
+      {before: 'Vaporii de apă se răcesc și formează', after: 'pe cer.',
+       options: ['izvoare', 'nori', 'stânci', 'râuri'], answer: 1,
+       explain: 'Vaporii se răcesc și se adună în picături foarte mici: așa se formează norii.'}
+    ],
+    fact: 'Soarele pune în mișcare circuitul apei: el încălzește apa de pe Pământ.' },
+
+  /* 8 – Asociere (10 p: 5 perechi × 2) */
+  { id: 8, type: 'match', points: 10, topic: 'Surse de apă',
+    theme: '🗺️ Harta Apelor',
+    story: 'Domnul Gabi a desenat o hartă cu surse de apă, dar a încurcat descrierile.',
+    question: 'Potrivește fiecare sursă de apă cu descrierea ei:',
+    pairs: [
+      {left: 'Izvorul',  right: 'apă care iese singură din pământ', explain: 'Izvorul este locul în care apa iese singură din pământ.'},
+      {left: 'Râul',     right: 'apă care curge de la munte spre vale', explain: 'Râul este apă curgătoare, care merge de la locurile înalte spre cele joase.'},
+      {left: 'Lacul',    right: 'apă care stă pe loc, înconjurată de uscat', explain: 'Lacul este o întindere de apă care stă pe loc și este înconjurată de uscat.'},
+      {left: 'Marea',    right: 'întindere foarte mare de apă sărată', explain: 'Marea este o întindere foarte mare de apă sărată.'},
+      {left: 'Fântâna',  right: 'groapă adâncă din care oamenii scot apa din pământ', explain: 'Fântâna este o groapă adâncă săpată de oameni, din care se scoate apa din pământ.'}
+    ],
+    fact: 'Oamenii folosesc apa la băut, la gătit, la spălat, la udat plantele și în multe alte activități.' },
+
+  /* 9 – Ordonarea pașilor (10 p: 5 pași × 2) */
+  { id: 9, type: 'order', points: 10, topic: 'Circuitul apei',
+    theme: '🔄 Circuitul Apei',
+    story: 'Domnul Gabi a amestecat pașii circuitului apei în natură.',
+    question: 'Pune pașii în ordinea în care se întâmplă, începând cu încălzirea apei de către Soare.',
+    steps: [
+      {t: 'Soarele încălzește apa din mări, râuri și lacuri.', short: 'Soarele încălzește apa'},
+      {t: 'Apa se evaporă și vaporii urcă în aer.', short: 'Evaporare'},
+      {t: 'Vaporii se răcesc și formează nori.', short: 'Formarea norilor'},
+      {t: 'Din nori cad ploaia sau ninsoarea.', short: 'Ploaie sau ninsoare'},
+      {t: 'Apa se strânge în pâraie și râuri și ajunge din nou în mări și oceane.', short: 'Apa se întoarce în mări'}
+    ],
+    explain: 'Ordinea corectă: Soarele încălzește apa → evaporare → formarea norilor → ploaie sau ninsoare → apa curge înapoi spre mări și oceane. Apoi circuitul o ia de la capăt.',
+    fact: 'Circuitul apei nu se oprește niciodată: apa se tot schimbă, dar nu dispare.' },
+
+  /* 10 – Găsește greșeala (6 p: 3 + 3) */
+  { id: 10, type: 'error', points: 6, topic: 'Poluarea mediului',
+    theme: '🧹 Eco-detectivii',
+    story: 'Domnul Gabi a scris patru propoziții despre poluare. Una dintre ele este greșită.',
+    question: 'Găsește propoziția greșită și alege corectarea ei.',
+    lines: [
+      'Gunoaiele aruncate în râu poluează apa.',
+      'Fumul de la fabrici și de la mașini poluează aerul.',
+      'Plasticul aruncat pe jos face solul mai curat.',
+      'Reciclarea ajută la protejarea mediului.'
+    ],
+    lineWhy: [
+      'Propoziția 1 este corectă: gunoaiele aruncate în râu poluează apa.',
+      'Propoziția 2 este corectă: fumul poluează aerul.',
+      '',
+      'Propoziția 4 este corectă: reciclarea reduce gunoaiele și protejează mediul.'
+    ],
+    wrongIndex: 2,
+    fixes: [
+      {t: 'Plasticul aruncat pe jos poluează solul.'},
+      {t: 'Plasticul aruncat pe jos hrănește plantele.', why: 'Plasticul nu hrănește plantele și rămâne mult timp în sol.'},
+      {t: 'Plasticul aruncat pe jos curăță aerul.', why: 'Plasticul nu curăță aerul; aruncat pe jos, el poluează solul.'}
+    ],
+    fixCorrect: 0,
+    explainLine: 'Greșeala este în propoziția 3: plasticul aruncat pe jos nu face solul mai curat, ci îl poluează.',
+    fact: 'Poluarea apei, a solului și a aerului face rău plantelor, animalelor și oamenilor.' },
+
+  /* 11 – Situație din viața de zi cu zi (12 p: 3 × 4) */
+  { id: 11, type: 'situatie', points: 12, topic: 'Folosirea responsabilă a apei',
+    theme: '🚰 La bunici',
+    story: 'Matei își spală dinții și lasă robinetul deschis, deși nu are nevoie de apă. Bunica îi spune că apa curată este o resursă naturală care trebuie folosită cu grijă.',
+    question: 'Ajută-l pe Matei să folosească apa responsabil.',
+    groups: [
+      {q: 'a) De ce este bine să economisim apa curată?', correct: 1, options: [
+        {t: 'Pentru că apa se termină în fiecare seară.', why: 'Apa nu se termină în fiecare seară, dar apa curată este puțină și trebuie ocrotită.'},
+        {t: 'Pentru că apa curată este puțină și trebuie folosită cu grijă.'},
+        {t: 'Pentru că plantele nu au nevoie de apă.', why: 'Plantele au nevoie de apă ca să crească.'}
+      ]},
+      {q: 'b) Ce poate face Matei când se spală pe dinți?', correct: 0, options: [
+        {t: 'Închide robinetul și îl deschide doar când clătește.'},
+        {t: 'Lasă robinetul deschis până termină.', why: 'Apa curge degeaba, iar noi o risipim.'},
+        {t: 'Deschide și al doilea robinet.', why: 'Așa ar curge și mai multă apă degeaba.'}
+      ]},
+      {q: 'c) Cu ce poate uda bunica florile din grădină, ca să economisească apa de la robinet?', correct: 2, options: [
+        {t: 'Cu apă sărată din mare.', why: 'Apa sărată strică plantele.'},
+        {t: 'Cu apă de la robinet, în fiecare oră.', why: 'Așa s-ar risipi apa curată de la robinet.'},
+        {t: 'Cu apă de ploaie strânsă într-un butoi.'}
+      ]}
+    ],
+    fact: 'Apa curată pe care o bem se numește apă potabilă. Este o resursă naturală importantă pe care o folosim responsabil.' },
+
+  /* 12 – Provocare logică (8 p: 4 perechi × 2) */
+  { id: 12, type: 'logic', points: 8, topic: 'Fenomene ale naturii și gândire logică',
+    theme: '🕵️ Misterul Desenelor',
+    story: 'Patru prieteni au desenat câte un fenomen al naturii. Fiecare a desenat un fenomen diferit: ploaia, ninsoarea, fulgerul și vântul.',
+    clues: [
+      'Ana a desenat fulgi de zăpadă care cad din nori.',
+      'Bogdan nu a desenat nici ploaia, nici fulgerul.',
+      'Corina nu a desenat fulgerul.',
+      'Dan a desenat fenomenul care a rămas.'
+    ],
+    question: 'Folosește indiciile și află ce a desenat fiecare copil:',
+    pairs: [
+      {left: 'Ana',    right: 'ninsoarea', explain: 'Ana a desenat ninsoarea, pentru că fulgii de zăpadă (indiciul 1) arată ninsoarea.'},
+      {left: 'Bogdan', right: 'vântul',    explain: 'Bogdan nu a desenat ploaia, nici fulgerul, iar ninsoarea este a Anei, deci a rămas vântul.'},
+      {left: 'Corina', right: 'ploaia',    explain: 'Corina nu a desenat fulgerul; ninsoarea și vântul sunt luate, deci a desenat ploaia.'},
+      {left: 'Dan',    right: 'fulgerul',  explain: 'Dan a desenat fenomenul care a rămas: fulgerul.'}
+    ],
+    hint: 'Începe cu indiciul care îți spune sigur ce a desenat un copil: este indiciul despre Ana.',
+    fact: 'Vântul, ploaia, ninsoarea, fulgerul și tunetul sunt fenomene ale naturii.' }
+];
+
+/* =====================================================================
+   3. INSIGNE DE PARCURS (apar în timpul jocului și la final)
+   ===================================================================== */
+const ACHIEVEMENTS = [
+  {id: 'first',     icon: '🌟', name: 'Prima stea',        desc: 'Prima provocare rezolvată perfect',
+   test: R => R.some(r => r.full)},
+  {id: 'streak',    icon: '🔥', name: 'Serie de foc',      desc: '3 provocări perfecte la rând',
+   test: R => { let s = 0; return R.some(r => (s = r.full ? s + 1 : 0) >= 3); }},
+  {id: 'detective', icon: '🔍', name: 'Detectiv de mediu', desc: 'Ai găsit și ai corectat greșeala',
+   test: R => R.some(r => r.type === 'error' && r.full)},
+  {id: 'water',     icon: '💧', name: 'Prieten al apei',   desc: 'Ai rezolvat perfect situația cu economisirea apei',
+   test: R => R.some(r => r.type === 'situatie' && r.full)},
+  {id: 'logic',     icon: '🧠', name: 'Minte sclipitoare', desc: 'Provocarea logică rezolvată perfect',
+   test: R => R.some(r => r.type === 'logic' && r.full)},
+  {id: 'perfect',   icon: '💯', name: 'Scor perfect',      desc: '100 de puncte din 100',
+   test: R => R.length === CHALLENGES.length && R.every(r => r.full)}
+];
+
+/* =====================================================================
+   4. UTILITARE
+   ===================================================================== */
+// Creează un element; textul se inserează în siguranță (textContent)
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined && text !== null) e.textContent = text;
+  return e;
+}
+const $ = id => document.getElementById(id);
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+// Imagini cu Domnul Gabi (folosesc desenul SVG definit la începutul paginii)
+function gabiFull(cls) {
+  const d = document.createElement('div');
+  d.innerHTML = '<svg class="' + cls + '" role="img" aria-label="Domnul Gabi"><use href="#gabi-full"></use></svg>';
+  return d.firstChild;
+}
+function gabiAvatar() {
+  const s = el('span', 'avatar');
+  s.innerHTML = '<svg role="img" aria-label="Domnul Gabi"><use href="#gabi-head"></use></svg>';
+  return s;
+}
+
+/* =====================================================================
+   5. RANDATOARE PE TIPURI DE EXERCIȚII
+   Fiecare returnează {ready(), check(), lock()}.
+   check() întoarce {right, total, lines:[{k:'good'|'bad'|'info', t}]}.
+   ===================================================================== */
+
+/* ---- 5.1 Alegere multiplă și Adevărat/Fals ---- */
+function renderChoice(ch, host, notify) {
+  let sel = -1;
+  const wrap = el('div', 'options' + (ch.type === 'tf' ? ' tf' : ''));
+  wrap.setAttribute('role', 'group');
+  wrap.setAttribute('aria-label', 'Variante de răspuns');
+  const btns = ch.options.map((o, i) => {
+    const b = el('button', 'opt');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', 'false');
+    if (ch.type !== 'tf') b.append(el('span', 'opt-key', String.fromCharCode(65 + i)));
+    b.append(el('span', 'opt-text', o.t));
+    b.addEventListener('click', () => {
+      sel = i;
+      btns.forEach((x, j) => {
+        x.classList.toggle('selected', j === i);
+        x.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+      });
+      notify();
+    });
+    wrap.append(b);
+    return b;
+  });
+  host.append(wrap);
+  return {
+    ready: () => sel >= 0,
+    lock: () => btns.forEach(b => { b.disabled = true; }),
+    check() {
+      const ok = sel === ch.correct;
+      const lines = [];
+      btns[ch.correct].classList.add('right');
+      if (!ok) {
+        btns[sel].classList.add('wrong');
+        lines.push({k: 'bad', t: 'Ai ales „' + ch.options[sel].t + '”. ' + (ch.options[sel].why || '')});
+      }
+      lines.push({k: ok ? 'good' : 'info',
+        t: (ok ? 'Corect! ' : 'Răspunsul corect este „' + ch.options[ch.correct].t + '”. ') + ch.explain});
+      return {right: ok ? 1 : 0, total: 1, lines};
+    }
+  };
+}
+
+/* ---- 5.2 Completare: propoziții cu un cuvânt de ales din listă ---- */
+function renderCloze(ch, host, notify) {
+  const selects = ch.sentences.map((s, i) => {
+    const p = el('p', 'cloze');
+    p.append(document.createTextNode(s.before + ' '));
+    const sel = document.createElement('select');
+    sel.className = 'cloze-select';
+    sel.setAttribute('aria-label', 'Alege cuvântul potrivit pentru propoziția ' + (i + 1));
+    const ph = el('option', '', 'Alege…');
+    ph.value = '-1';
+    sel.append(ph);
+    s.options.forEach((o, k) => { const op = el('option', '', o); op.value = String(k); sel.append(op); });
+    sel.addEventListener('change', notify);
+    p.append(sel);
+    if (s.after) p.append(document.createTextNode(' ' + s.after));
+    host.append(p);
+    return sel;
+  });
+  return {
+    ready: () => selects.every(s => s.value !== '-1'),
+    lock: () => selects.forEach(s => { s.disabled = true; }),
+    check() {
+      let right = 0;
+      const lines = [];
+      ch.sentences.forEach((s, i) => {
+        const chosen = Number(selects[i].value);
+        const full = (s.before + ' ' + s.options[s.answer] + ' ' + s.after).replace(/\s+([.,])/g, '$1');
+        if (chosen === s.answer) {
+          right++;
+          selects[i].classList.add('right');
+          lines.push({k: 'good', t: 'Corect: „' + full + '”'});
+        } else {
+          selects[i].classList.add('wrong');
+          lines.push({k: 'bad', t: 'Ai ales „' + s.options[chosen] + '”. Propoziția corectă este: „' + full + '” ' + s.explain});
+        }
+      });
+      return {right, total: ch.sentences.length, lines};
+    }
+  };
+}
+
+/* ---- 5.3 Asociere (listă de selecție pentru fiecare pereche) – și pentru provocarea logică ---- */
+function renderMatch(ch, host, notify) {
+  if (ch.clues) {
+    const ul = el('ol', 'clues');
+    ch.clues.forEach(c => ul.append(el('li', '', c)));
+    host.append(el('p', 'zone-label', 'Indicii:'), ul);
+  }
+  const rightOrder = shuffle(ch.pairs.map((p, i) => i)); // ordinea amestecată a variantelor
+  const selects = ch.pairs.map((p, i) => {
+    const row = el('div', 'match-row');
+    const id = 'match-' + ch.id + '-' + i;
+    const left = el('label', 'match-left', p.left);
+    left.htmlFor = id;
+    const sel = document.createElement('select');
+    sel.id = id;
+    sel.className = 'match-select';
+    const ph = el('option', '', 'Alege…');
+    ph.value = '-1';
+    sel.append(ph);
+    rightOrder.forEach(k => {
+      const o = el('option', '', ch.pairs[k].right);
+      o.value = String(k);
+      sel.append(o);
+    });
+    sel.addEventListener('change', notify);
+    row.append(left, el('span', 'match-arrow', '→'), sel);
+    host.append(row);
+    return sel;
+  });
+  return {
+    ready: () => selects.every(s => s.value !== '-1'),
+    lock: () => selects.forEach(s => { s.disabled = true; }),
+    check() {
+      let right = 0;
+      const lines = [];
+      ch.pairs.forEach((p, i) => {
+        const ok = Number(selects[i].value) === i;
+        if (ok) {
+          right++;
+          selects[i].classList.add('right');
+        } else {
+          selects[i].classList.add('wrong');
+          lines.push({k: 'bad', t: p.left + ' → „' + selects[i].options[selects[i].selectedIndex].text + '” nu este corect. ' + p.explain});
+        }
+      });
+      if (right === ch.pairs.length) {
+        lines.push({k: 'good', t: 'Toate perechile sunt corecte: ' + ch.pairs.map(p => p.left + ' → ' + p.right).join('; ') + '.'});
+      } else {
+        lines.unshift({k: 'info', t: 'Perechi corecte: ' + right + ' din ' + ch.pairs.length + '.'});
+      }
+      return {right, total: ch.pairs.length, lines};
+    }
+  };
+}
+
+/* ---- 5.4 Ordonarea pașilor ---- */
+function renderOrder(ch, host, notify) {
+  const n = ch.steps.length;
+  let display = shuffle(ch.steps.map((s, i) => i));
+  while (display.every((v, i) => v === i)) display = shuffle(display); // nu începe în ordinea corectă
+  const chosen = [];
+  let locked = false;
+  let marks = false;
+
+  host.append(el('p', 'zone-label', 'Pașii amestecați – apasă pe ei în ordinea corectă:'));
+  const pool = el('div', 'pool');
+  host.append(pool);
+  host.append(el('p', 'zone-label', 'Ordinea ta (apasă pe un pas ca să îl scoți):'));
+  const mine = el('ol', 'order-zone');
+  host.append(mine);
+
+  function draw(focusPool) {
+    pool.replaceChildren();
+    mine.replaceChildren();
+    display.filter(i => !chosen.includes(i)).forEach(i => {
+      const b = el('button', 'step-btn', ch.steps[i].t);
+      b.type = 'button';
+      b.disabled = locked;
+      b.addEventListener('click', () => { chosen.push(i); draw(true); notify(); });
+      pool.append(b);
+    });
+    chosen.forEach((i, pos) => {
+      const li = document.createElement('li');
+      const b = el('button', 'step-btn placed');
+      b.type = 'button';
+      b.disabled = locked;
+      if (marks) b.classList.add(i === pos ? 'right' : 'wrong');
+      b.append(el('span', 'num', String(pos + 1)), el('span', '', ch.steps[i].t));
+      b.addEventListener('click', () => { chosen.splice(pos, 1); draw(true); notify(); });
+      li.append(b);
+      mine.append(li);
+    });
+    if (focusPool && !locked) {
+      const first = pool.querySelector('button') || mine.querySelector('button');
+      if (first) first.focus();
+    }
+  }
+  draw(false);
+
+  return {
+    ready: () => chosen.length === n,
+    lock() { locked = true; draw(false); },
+    check() {
+      marks = true;
+      draw(false);
+      let right = 0;
+      chosen.forEach((v, pos) => { if (v === pos) right++; });
+      const lines = [];
+      if (right === n) {
+        lines.push({k: 'good', t: 'Toți pașii sunt la locul lor!'});
+      } else {
+        lines.push({k: 'bad', t: 'Pași la locul potrivit: ' + right + ' din ' + n + '.'});
+        lines.push({k: 'info', t: 'Ordinea corectă: ' + ch.steps.map((s, i) => (i + 1) + ') ' + s.short).join(' → ') + '.'});
+      }
+      lines.push({k: 'info', t: ch.explain});
+      return {right, total: n, lines};
+    }
+  };
+}
+
+/* ---- 5.5 Găsește greșeala: alege propoziția greșită + corectarea potrivită ---- */
+function renderError(ch, host, notify) {
+  let sel = -1, fix = -1;
+  host.append(el('p', 'zone-label', '1) Apasă pe propoziția greșită:'));
+  const box = el('div', 'calc');
+  box.setAttribute('role', 'group');
+  const lineBtns = ch.lines.map((ln, i) => {
+    const b = el('button', 'calc-line');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', 'false');
+    b.append(el('span', 'ln', String(i + 1)), el('span', '', ln));
+    b.addEventListener('click', () => {
+      sel = i;
+      lineBtns.forEach((x, j) => {
+        x.classList.toggle('selected', j === i);
+        x.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+      });
+      notify();
+    });
+    box.append(b);
+    return b;
+  });
+  host.append(box);
+
+  host.append(el('p', 'zone-label', '2) Alege corectarea potrivită pentru propoziția greșită:'));
+  const fbox = el('div', 'options');
+  fbox.setAttribute('role', 'group');
+  const fixBtns = ch.fixes.map((f, i) => {
+    const b = el('button', 'opt');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', 'false');
+    b.append(el('span', 'opt-text', f.t));
+    b.addEventListener('click', () => {
+      fix = i;
+      fixBtns.forEach((x, j) => {
+        x.classList.toggle('selected', j === i);
+        x.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+      });
+      notify();
+    });
+    fbox.append(b);
+    return b;
+  });
+  host.append(fbox);
+
+  return {
+    ready: () => sel >= 0 && fix >= 0,
+    lock() { lineBtns.concat(fixBtns).forEach(b => { b.disabled = true; }); },
+    check() {
+      const lines = [];
+      let right = 0;
+      lineBtns[ch.wrongIndex].classList.add('wrong');
+      if (sel === ch.wrongIndex) {
+        right++;
+        lines.push({k: 'good', t: 'Ai găsit propoziția greșită! ' + ch.explainLine});
+      } else {
+        lines.push({k: 'bad', t: 'Ai ales propoziția ' + (sel + 1) + '. ' + ch.lineWhy[sel] + ' ' + ch.explainLine});
+      }
+      fixBtns[ch.fixCorrect].classList.add('right');
+      if (fix === ch.fixCorrect) {
+        right++;
+        lines.push({k: 'good', t: 'Corectarea potrivită: „' + ch.fixes[fix].t + '”'});
+      } else {
+        fixBtns[fix].classList.add('wrong');
+        lines.push({k: 'bad', t: 'Ai ales „' + ch.fixes[fix].t + '”. ' + (ch.fixes[fix].why || '') +
+          ' Corectarea potrivită este: „' + ch.fixes[ch.fixCorrect].t + '”'});
+      }
+      return {right, total: 2, lines};
+    }
+  };
+}
+
+/* ---- 5.6 Situație din viața de zi cu zi: mai multe întrebări scurte ---- */
+function renderSituatie(ch, host, notify) {
+  const state = ch.groups.map(() => -1);
+  const allBtns = ch.groups.map((g, gi) => {
+    const box = el('div', 'group');
+    box.append(el('div', 'gq', g.q));
+    const wrap = el('div', 'options');
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', g.q);
+    const btns = g.options.map((o, i) => {
+      const b = el('button', 'opt');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', 'false');
+      b.append(el('span', 'opt-key', String.fromCharCode(65 + i)), el('span', 'opt-text', o.t));
+      b.addEventListener('click', () => {
+        state[gi] = i;
+        btns.forEach((x, j) => {
+          x.classList.toggle('selected', j === i);
+          x.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+        });
+        notify();
+      });
+      wrap.append(b);
+      return b;
+    });
+    box.append(wrap);
+    host.append(box);
+    return btns;
+  });
+  return {
+    ready: () => state.every(v => v >= 0),
+    lock: () => allBtns.forEach(bs => bs.forEach(b => { b.disabled = true; })),
+    check() {
+      let right = 0;
+      const lines = [];
+      ch.groups.forEach((g, gi) => {
+        allBtns[gi][g.correct].classList.add('right');
+        if (state[gi] === g.correct) {
+          right++;
+          lines.push({k: 'good', t: g.q.slice(0, 2) + ' Corect: ' + g.options[g.correct].t});
+        } else {
+          allBtns[gi][state[gi]].classList.add('wrong');
+          lines.push({k: 'bad', t: g.q.slice(0, 2) + ' ' + (g.options[state[gi]].why || '') +
+            ' Răspunsul potrivit: ' + g.options[g.correct].t});
+        }
+      });
+      return {right, total: ch.groups.length, lines};
+    }
+  };
+}
+
+const RENDERERS = {
+  mc: renderChoice, tf: renderChoice, fill: renderCloze, match: renderMatch, logic: renderMatch,
+  order: renderOrder, error: renderError, situatie: renderSituatie
+};
+
+/* =====================================================================
+   6. STAREA JOCULUI ȘI FLUXUL
+   ===================================================================== */
+let state = null;
+let playerName = '';
+
+function newState() { return {i: 0, results: [], unlocked: new Set()}; }
+function totalEarned() { return state.results.reduce((s, r) => s + r.earned, 0); }
+function totalStars()  { return state.results.filter(r => r.full).length; }
+
+function updateHud() {
+  const N = CHALLENGES.length;
+  const done = state.results.length;
+  $('bar-fill').style.width = (done / N * 100) + '%';
+  $('bar').setAttribute('aria-valuenow', String(done));
+  $('hud-points').textContent = '🪙 ' + totalEarned() + ' puncte';
+  $('hud-stars').textContent = '⭐ ' + totalStars();
+  $('hud-step').textContent = done >= N ? 'Expediție încheiată!' : 'Provocarea ' + (state.i + 1) + ' din ' + N;
+}
+
+function showScreen(name) {
+  $('screen-start').hidden = name !== 'start';
+  $('screen-quest').hidden = name !== 'quest';
+  $('screen-end').hidden = name !== 'end';
+  window.scrollTo(0, 0);
+}
+
+function startQuest() {
+  playerName = $('player-name').value.trim().slice(0, 20);
+  state = newState();
+  showScreen('quest');
+  renderChallenge();
+}
+
+/* Construiește cardul unei provocări */
+function renderChallenge() {
+  const ch = CHALLENGES[state.i];
+  const host = $('card-host');
+  host.replaceChildren();
+  updateHud();
+
+  const card = el('article', 'card');
+  card.dataset.c = String(state.i % 4);
+
+  const top = el('div', 'card-top');
+  top.append(el('span', 'tag', TYPE_LABEL[ch.type]), el('span', 'pts-chip', ch.points + ' puncte'));
+  card.append(top, el('div', 'theme', ch.theme));
+  if (ch.story) card.append(el('div', 'story', ch.story));
+  const q = el('h2', 'q', ch.question);
+  q.tabIndex = -1;
+  card.append(q);
+  if (ch.statement) card.append(el('div', 'statement', ch.statement));
+
+  const body = el('div', 'body');
+  card.append(body);
+
+  const btnCheck = el('button', 'btn btn-primary', 'Verifică ✔');
+  btnCheck.type = 'button';
+  btnCheck.disabled = true;
+  let ctrl = null;
+  const notify = () => { if (ctrl) btnCheck.disabled = !ctrl.ready(); };
+  ctrl = RENDERERS[ch.type](ch, body, notify);
+
+  if (ch.hint) {
+    const hb = el('button', 'hint-btn', '💡 Vreau un indiciu');
+    hb.type = 'button';
+    const box = el('div', 'hint-box', ch.hint);
+    box.hidden = true;
+    hb.addEventListener('click', () => { box.hidden = !box.hidden; });
+    card.append(hb, box);
+  }
+
+  const actions = el('div', 'actions');
+  actions.append(btnCheck);
+  card.append(actions);
+
+  const fbHost = el('div', '');
+  fbHost.setAttribute('role', 'status');
+  fbHost.setAttribute('aria-live', 'polite');
+  card.append(fbHost);
+
+  btnCheck.addEventListener('click', () => {
+    const res = ctrl.check();
+    ctrl.lock();
+    btnCheck.hidden = true;
+
+    const earned = Math.round(ch.points * res.right / res.total);
+    const full = res.right === res.total;
+    state.results.push({id: ch.id, type: ch.type, topic: ch.topic, max: ch.points, earned, full});
+    updateHud();
+
+    // Insigne noi deblocate
+    const fresh = ACHIEVEMENTS.filter(a => !state.unlocked.has(a.id) && a.test(state.results));
+    fresh.forEach(a => state.unlocked.add(a.id));
+
+    showFeedback(fbHost, ch, res, earned, full, fresh);
+
+    const last = state.i === CHALLENGES.length - 1;
+    const btnNext = el('button', 'btn btn-next', last ? 'Vezi rezultatul 🏆' : 'Mai departe ➜');
+    btnNext.type = 'button';
+    btnNext.addEventListener('click', () => {
+      if (last) { finish(); } else { state.i++; renderChallenge(); window.scrollTo({top: 0}); }
+    });
+    actions.append(btnNext);
+    btnNext.focus();
+  });
+
+  host.append(card);
+}
+
+/* Panoul de feedback individual (cu Domnul Gabi) */
+function showFeedback(host, ch, res, earned, full, fresh) {
+  host.replaceChildren();
+  const kind = full ? 'ok' : (earned > 0 ? 'partial' : 'bad');
+  const box = el('div', 'feedback ' + kind);
+  box.append(el('div', 'fb-title', full ? '🎉 Corect!' : (earned > 0 ? '👍 Aproape corect!' : '💪 Încă nu e corect')));
+  box.append(el('div', 'fb-points', '+' + earned + ' din ' + ch.points + ' puncte' + (full ? ' • ⭐ stea câștigată' : '')));
+
+  const coach = el('div', 'coach');
+  coach.append(gabiAvatar(), el('div', '', 'Domnul Gabi: ' + pick(MESSAGES[full ? 'full' : (earned > 0 ? 'part' : 'none')])));
+  box.append(coach);
+
+  res.lines.forEach(l => {
+    const line = el('div', 'fb-line');
+    line.append(el('span', 'ic', l.k === 'good' ? '✅' : (l.k === 'bad' ? '❌' : '💡')), el('span', '', l.t));
+    box.append(line);
+  });
+  if (ch.fact) box.append(el('div', 'fact', '🌍 Știai că? ' + ch.fact));
+  fresh.forEach(a => box.append(el('div', 'unlock', '🏅 Insignă nouă: ' + a.icon + ' ' + a.name + ' – ' + a.desc)));
+  host.append(box);
+}
+
+/* =====================================================================
+   7. ECRANUL FINAL
+   ===================================================================== */
+function answerText(ch) {
+  switch (ch.type) {
+    case 'mc': case 'tf': return ch.options[ch.correct].t;
+    case 'fill': return ch.sentences.map(s => (s.before + ' ' + s.options[s.answer] + ' ' + s.after).replace(/\s+([.,])/g, '$1')).join(' | ');
+    case 'match': case 'logic': return ch.pairs.map(p => p.left + ' → ' + p.right).join('; ');
+    case 'order': return ch.steps.map(s => s.short).join(' → ');
+    case 'error': return 'Propoziția ' + (ch.wrongIndex + 1) + '; corectare: „' + ch.fixes[ch.fixCorrect].t + '”';
+    case 'situatie': return ch.groups.map(g => g.q.slice(0, 2) + ' ' + g.options[g.correct].t).join(' | ');
+    default: return '';
+  }
+}
+function criterion(ch) {
+  switch (ch.type) {
+    case 'mc': case 'tf': return ch.points + ' p răspuns corect; 0 p răspuns greșit';
+    case 'fill': return (ch.points / ch.sentences.length) + ' p pentru fiecare propoziție completată corect';
+    case 'match': case 'logic': return (ch.points / ch.pairs.length) + ' p pentru fiecare pereche corectă';
+    case 'order': return (ch.points / ch.steps.length) + ' p pentru fiecare pas la locul potrivit';
+    case 'error': return (ch.points / 2) + ' p pentru propoziția greșită + ' + (ch.points / 2) + ' p pentru corectarea potrivită';
+    case 'situatie': return (ch.points / ch.groups.length) + ' p pentru fiecare întrebare corectă';
+    default: return '';
+  }
+}
+function makeTable(head, rows, centerCols) {
+  const wrap = el('div', 'table-wrap');
+  const t = document.createElement('table');
+  const thead = document.createElement('thead');
+  const hr = document.createElement('tr');
+  head.forEach((h, i) => hr.append(el('th', centerCols.includes(i) ? 'c' : '', h)));
+  thead.append(hr);
+  const tb = document.createElement('tbody');
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    r.forEach((c, i) => tr.append(el('td', centerCols.includes(i) ? 'c' : '', c)));
+    tb.append(tr);
+  });
+  t.append(thead, tb);
+  wrap.append(t);
+  return wrap;
+}
+
+function confetti() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = el('div', 'confetti');
+  box.setAttribute('aria-hidden', 'true');
+  const sym = ['⭐', '🎉', '✨', '💧', '🌱', '☀️', '🍃'];
+  for (let i = 0; i < 36; i++) {
+    const s = el('span', '', sym[i % sym.length]);
+    s.style.left = (Math.random() * 100) + 'vw';
+    s.style.fontSize = (16 + Math.random() * 18) + 'px';
+    s.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+    s.style.animationDelay = (Math.random() * 1.2) + 's';
+    box.append(s);
+  }
+  document.body.append(box);
+  setTimeout(() => box.remove(), 6500);
+}
+
+function finish() {
+  const total = totalEarned();
+  const badge = CONFIG.badges.find(b => total >= b.min);
+  const starCount = total >= 90 ? 3 : (total >= 60 ? 2 : (total >= 30 ? 1 : 0));
+  const end = $('end-host');
+  end.replaceChildren();
+
+  // Antet cu Domnul Gabi
+  const head = el('div', 'end-head');
+  const txt = el('div', 'txt');
+  txt.append(el('h2', '', playerName ? 'Bravo, ' + playerName + '! Expediție încheiată!' : 'Expediție încheiată!'),
+             el('p', '', 'Domnul Gabi te felicită pentru efortul tău.'));
+  head.append(gabiFull('mascot'), txt);
+  end.append(head);
+
+  const body = el('div', 'end-body');
+
+  const score = el('div', 'score-big');
+  score.append(document.createTextNode(String(total)));
+  score.append(el('small', '', ' / ' + CONFIG.maxScore + ' puncte'));
+  body.append(score);
+  body.append(el('div', 'stars-row', '⭐'.repeat(starCount) + '☆'.repeat(3 - starCount)));
+  body.append(el('p', '', 'Provocări rezolvate perfect: ' + totalStars() + ' din ' + CHALLENGES.length + '.'));
+
+  // Insigna finală
+  const bc = el('div', 'badge-card');
+  bc.append(el('div', 'big-ic', badge.icon), el('h3', '', 'Insigna ta: ' + badge.name), el('p', '', badge.text));
+  body.append(bc);
+
+  // Insigne de parcurs
+  body.append(el('h3', 'section-title', 'Insignele tale de parcurs'));
+  const chips = el('div', 'chips');
+  ACHIEVEMENTS.forEach(a => {
+    const on = state.unlocked.has(a.id);
+    const c = el('span', 'chip' + (on ? '' : ' off'), (on ? a.icon : '🔒') + ' ' + a.name);
+    c.title = a.desc;
+    chips.append(c);
+  });
+  body.append(chips);
+
+  // Ce merită repetat
+  body.append(el('h3', 'section-title', 'Ce mai putem învăța'));
+  const weak = [...new Set(state.results.filter(r => r.earned < r.max).map(r => r.topic))];
+  body.append(el('div', 'review', weak.length ? '📚 ' + weak.join(' • ') : '🎉 Nimic de repetat – ai rezolvat tot perfect!'));
+
+  // Tabel cu punctajul pe provocări
+  body.append(el('h3', 'section-title', 'Rezultatele tale'));
+  body.append(makeTable(
+    ['Nr.', 'Tip de provocare', 'Punctaj'],
+    state.results.map((r, i) => [String(i + 1), TYPE_LABEL[r.type], (r.full ? '⭐ ' : '') + r.earned + ' / ' + r.max]),
+    [0, 2]
+  ));
+
+  // Barem de corectare
+  const det = document.createElement('details');
+  det.append(el('summary', '', '📋 Barem de corectare (pentru învățător / părinte)'));
+  det.append(makeTable(
+    ['Nr.', 'Răspuns corect', 'Punctaj', 'Criteriu de acordare'],
+    CHALLENGES.map((c, i) => [String(i + 1), answerText(c), String(c.points), criterion(c)]),
+    [0, 2]
+  ));
+  det.append(el('p', '', 'Total: ' + CONFIG.maxScore + ' de puncte. Insigne: ' +
+    CONFIG.badges.map(b => b.icon + ' ' + b.name + ' (de la ' + b.min + ' p)').join(' • ') + '.'));
+  body.append(det);
+
+  // Butoane
+  const actions = el('div', 'end-actions');
+  const again = el('button', 'btn btn-primary', '🔄 Reia activitatea');
+  again.type = 'button';
+  again.addEventListener('click', () => { state = newState(); showScreen('quest'); renderChallenge(); });
+  const home = el('button', 'btn btn-ghost', '🏠 Ecranul de start');
+  home.type = 'button';
+  home.addEventListener('click', () => showScreen('start'));
+  const print = el('button', 'btn btn-yellow', '🖨️ Tipărește');
+  print.type = 'button';
+  print.addEventListener('click', () => { det.open = true; window.print(); });
+  actions.append(again, home, print);
+  body.append(actions);
+
+  end.append(body);
+  showScreen('end');
+  if (total >= 75) confetti();
+
+  // Integrare în platformă: eveniment + mesaj către pagina părinte (iframe)
+  const detail = {
+    questId: CONFIG.questId, title: CONFIG.title, player: playerName,
+    score: total, max: CONFIG.maxScore, badge: badge.name,
+    results: state.results.map(r => ({id: r.id, type: r.type, earned: r.earned, max: r.max}))
+  };
+  try { document.dispatchEvent(new CustomEvent('codequest:complete', {detail})); } catch (e) { /* ignorat */ }
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(Object.assign({type: 'codequest:complete'}, detail), '*');
+    }
+  } catch (e) { /* ignorat */ }
+}
+
+/* =====================================================================
+   8. INIȚIALIZARE
+   ===================================================================== */
+function init() {
+  // Simboluri de natură în fundal
+  const fl = $('floaters');
+  const syms = ['💧', '☁️', '🌱', '🌍', '❄️', '⚡', '🍃', '☀️', '🌧️', '🌬️'];
+  for (let i = 0; i < 16; i++) {
+    const s = el('span', '', syms[i % syms.length]);
+    s.style.left = (Math.random() * 94) + '%';
+    s.style.top = (Math.random() * 90) + '%';
+    s.style.fontSize = (26 + Math.random() * 34) + 'px';
+    s.style.animationDuration = (6 + Math.random() * 7) + 's';
+    s.style.animationDelay = (-Math.random() * 8) + 's';
+    fl.append(s);
+  }
+
+  // Insignele posibile, afișate pe ecranul de start
+  const tiers = $('tiers');
+  CONFIG.badges.slice().reverse().forEach(b => {
+    const d = el('div', 'tier');
+    d.append(el('b', '', b.icon + ' ' + b.name), document.createTextNode('de la ' + b.min + ' puncte'));
+    tiers.append(d);
+  });
+
+  $('btn-start').addEventListener('click', startQuest);
+  $('player-name').addEventListener('keydown', e => { if (e.key === 'Enter') startQuest(); });
+}
+
+init();
+
+})();
+</script>
+</body>
+</html>
